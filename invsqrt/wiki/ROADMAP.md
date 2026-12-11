@@ -1,8 +1,11 @@
-# Open research priorities
+# Open research priorities — architecture reset (INV-035)
 
-[← Central index](../RESULTS_INDEX.md)
+[← Central index](../RESULTS_INDEX.md) · [Resource barrier and new algebraic models](results/INV-035.md) · [Benchmark comparison](BENCHMARKS.md)
 
-1. Narrow reversible arithmetic: lookup, multiply/accumulate, alignment and cleanup.
-2. Minimize actual qubit count × Toffoli-equivalent cost, not isolated gate counts or classical proxies.
-3. Build and verify full new KMX candidates.
-4. Novelty audit and comparison with public architectures.
+The INV-030–034 lookup tensor work is retained but deprioritized. Current own confirmed 275031.59618394874; identified external 60127.786384860774 at Q=36. Compare against both own best and external benchmark. Never claim a global record from public receipts alone.
+
+1. **Phase-coordinate / in-place synthesis.** Target a reversible encoding of the output phase instead of separate coefficient, square, and phase-product words. Investigate prefix interval recoding and low-workspace coherent threshold computation.
+2. **Fused short accumulators.** Compute signed weighted arithmetic blocks, emit binary phases, and erase/reuse scratch. Optimize product/accumulate together with output phase synthesis; no isolated QROM optimization unless it improves a full architecture.
+3. **External source architecture audit.** Inspect the public licensed v155 generator, reproduce independently if possible, profile stage resource counts, and document ideas with attribution. Current evidence is a published hash-matched rebuild receipt, not our own source audit.
+4. **Resource screening before implementation.** Aim Q=35–40, R=32–64, then calculate CCX allowance using a certified slack and the official formula. Intermediate milestone Q<=44, R<=100; do not treat these targets as achieved. Explore multiple architecture families and reject poor bounds early.
+5. Keep mathematical full-domain error certificates and exact all-branch restoration. For every runnable selected candidate run the unchanged official single-shot and full 64-shot verifier and record immutable receipts. No optimizer or verifier exploits.
