@@ -141,3 +141,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-067: local nonlinear pair collapse and source map
 
 [Affine pair collapse](results/INV-067.md) synthesizes affine windows exactly; map concrete upstream divider/carry functions for structural modifications. Do not equate repeated official PASS of identical artifacts with progress.
+
+## INV-068: concrete carry gadget fusion
+
+[Carry fusion](results/INV-068.md) targets the compute/copy/HMR pattern identified in the upstream parity carry function. Test exact local identities and resulting physical packing, without bypassing upstream source hash checks.

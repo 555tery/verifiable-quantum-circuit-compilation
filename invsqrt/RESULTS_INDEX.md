@@ -138,6 +138,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-067 | [Exact affine pair collapse](wiki/results/INV-067.md) | Local ANF proof on arbitrary states; official evaluation pending |
 
+| INV-068 | [Clean carry gadget fusion](wiki/results/INV-068.md) | Source-motivated local phase proof; fusion and packing; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
