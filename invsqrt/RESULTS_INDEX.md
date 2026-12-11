@@ -152,9 +152,13 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-074 | [Cubic phase resynthesis](wiki/results/INV-074.md) | Exact sign polynomial decomposition; both full PASS unchanged |
 
-| INV-075 | [Nonlinear endpoint lending](wiki/results/INV-075.md) | Exact one-AND endpoint identities; bounded peak-width search; evaluation pending |
+| INV-075 | [Nonlinear endpoint lending](wiki/results/INV-075.md) | Both full PASS unchanged; no certified interval |
 
-| INV-076 | [Weighted carry normalization](wiki/results/INV-076.md) | Exact modulo-eight identity; macro tests and source audit pending |
+| INV-076 | [Weighted carry normalization](wiki/results/INV-076.md) | Macro PASS; 17.52% fewer weighted literals; active applicability unknown |
+
+| INV-077 | [Active source profiling](wiki/results/INV-077.md) | Isolated source build diagnostic; pending |
+
+| INV-078 | [Signed parity coefficient residues](wiki/results/INV-078.md) | Exact modulo-eight DP; macro evaluation pending |
 
 ## Reference and validation
 
