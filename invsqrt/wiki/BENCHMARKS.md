@@ -12,10 +12,10 @@ Use original verifier JSON for measured scores and distinguish single-shot, full
 
 | Comparator | Standalone invsqrt cost | Evidence |
 |---|---:|---|
-| Our best full official PASS (INV-022) | 383847.78491802793 | [Run 48815715890](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48815715890) |
-| Best identified public external measurement (ozertuu lineage, Q=36) | 60127.786384860774 | [December 10 external receipt](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-12-10-exp163-hybrid-chemistry.json), rechecked December 11; not independently reproduced or proved global record |
+| Our best full official PASS (INV-025) | 378525.5354086132 | [Run 48819967755](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48819967755) |
+| Best previously identified public external measurement (ozertuu lineage, Q=36) | 60127.786384860774 | [December 10 external receipt](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-12-10-exp163-hybrid-chemistry.json); not independently reproduced or proved global record |
 
-INV-022 improves the preceding confirmed best INV-021 by 7.1072%. It remains 6.3839 times the identified external cost; a further 84.3355% reduction would tie that reference. INV-023 reproduced the same canonical KMB; INV-024 failed the strict-improvement gate. INV-025 is pending. See [comparison policy](CONTRIBUTING.md).
+INV-025 improves the preceding confirmed best INV-022 by 1.3866%. It remains 6.2954 times the identified external cost; a further 84.1153% reduction would tie that reference. INV-026 is pending. See [comparison policy](CONTRIBUTING.md).
 
 ## Full official receipts (2026-12-11)
 
@@ -84,3 +84,7 @@ Full official PASS; score 383847.78491802793, Q=69, mean Toffoli-like 2646, gene
 INV-023: full PASS, 200540928 shots, score 383847.78491802793, Q=69, CCX=2646, R=396, T=1. Selected INV-022_centered, identical canonical KMB SHA-256 7773dbbae1533922d0daf30fdf1407ca43f0d7da4ee969530bace0fd96c5e7c6. No gain from new packing/compaction variants. [Run 48817519766](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48817519766), job 150097122969, tested commit f587f3d0866886eefc2487b8e7b146c36adec2a3.
 
 INV-024: generator failure at strict improvement assertion, after exact phase comparison. Q=69, CCX=2646, R=396, T=1, proxy 391883.2889560868 equal to parent. No new KMX or official verifier verdict. [Run 48819109031](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48819109031), job 150102778746, tested commit d9fe0a417f52bee78ba9bb207347604f348a0122. No confirmed improvement.
+
+## INV-025 receipt
+
+Full official PASS; score 378525.5354086132, Q=69, mean Toffoli-like 2584, general rotations 394, base T=1, 200540928 shots. Worst error/tolerance 0.7776336669921875 at x=1; rotation epsilon 1.0320549770858841e-13. Selected orthogonal_False source, 61 measurement rank contractions, 77 virtual CCX, 385 virtual HMR, 1675 rank extensions, 909 rank replacements, 1614 physical HMR contractions, peak affine rank 69. [Run 48819967755](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48819967755), job 150105844796, tested commit 82cc819fe0c05e5fda90a16899db45132889424b; canonical KMB SHA-256 8b60dab4672f6f838129e0263ef40dbf4f316e936e80444dfb3b77d7da0fa9a4.

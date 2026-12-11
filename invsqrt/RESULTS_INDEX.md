@@ -52,7 +52,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-024 | [Dynamic affine-basis register synthesis](wiki/results/INV-024.md) | Exact rank transitions; generator found no strict gain; [negative receipt](wiki/BENCHMARKS.md) |
 
-| INV-025 | [Measurement-based rank contractions](wiki/results/INV-025.md) | Exact algebraic rewrite; official evaluation pending |
+| INV-025 | [Measurement-based rank contractions](wiki/results/INV-025.md) | Exact algebraic rewrite; [Full official PASS](wiki/BENCHMARKS.md) |
 
 | INV-026 | [Signed joint dyadic filtration and exact interval feasibility](wiki/results/INV-026.md) | Exact restricted feasibility theorem; official evaluation pending |
 
