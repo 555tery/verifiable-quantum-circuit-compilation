@@ -21,3 +21,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## Structural milestone INV-038
 
 [Newton residual recoding](results/INV-038.md) combines 66–94 certified input intervals with one Newton step affine on each fixed seed fiber. Full normalized-domain experiments verify the monotone 26-bit overlap code, with 34-qubit, 268-CCX, 43-rotation sufficient phase-layer bound. Preserve the structural-first policy but accompany analytic models with exact full-domain computations whenever feasible. Next: synthesize the short Newton residual from the seed and fiber offset without full-width products; compare several representations before full-circuit work.
+
+## Structural milestone INV-039
+
+[Modular Newton anchor](results/INV-039.md): recover V from seed and 10–11 low input bits using a coarse inverse-square anchor; independently compute the fine correction from a modular residue and low-window Taylor/Horner polynomial. Full normalized-grid experiments certify 25-bit logical seed/residue codes, including reduced precision. Next prove an efficient coherent lifting/erasure and short-product circuit; logical width alone is not a physical resource bound.

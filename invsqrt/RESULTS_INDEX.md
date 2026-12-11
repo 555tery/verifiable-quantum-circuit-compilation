@@ -80,6 +80,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-038 | [Newton residual recoding with a short overlapping word](wiki/results/INV-038.md) | Structural reduction; rational bounds and exact full-domain experiments; no complete circuit |
 
+| INV-039 | [Modular Newton anchor and two-precision recoding](wiki/results/INV-039.md) | Structural reconstruction and modular Horner lemmas; exact full-domain experiments; no complete circuit |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
