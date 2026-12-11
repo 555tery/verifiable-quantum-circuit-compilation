@@ -28,7 +28,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-012 | [Parity-anchor elimination and absolute slack optimization](wiki/results/INV-012.md) | Exact interval certificate; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-013 | [Hybrid XOR/AND parity synthesis](wiki/results/INV-013.md) | Exact phase identities and KMX compiler; official evaluation pending |
+| INV-013 | [Hybrid XOR/AND parity synthesis](wiki/results/INV-013.md) | Exact phase identities and KMX compiler; [Full official PASS; equal score](wiki/BENCHMARKS.md) |
 
 | INV-014 | [Normalized quadratic arithmetic phase architecture](wiki/results/INV-014.md) | Analytical certificate; arithmetic KMX generator; [Full official PASS](wiki/BENCHMARKS.md) |
 

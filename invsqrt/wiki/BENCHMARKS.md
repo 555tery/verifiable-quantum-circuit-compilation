@@ -32,3 +32,7 @@ INV-010 tested commit 13926e2a5bf75aa51339269346699110cf69d571; job 150034308787
 - INV-014: PASS; tested commit a4c7ba81bf9d88bebc32e70832da2717dec86293; job 150055984254; canonical KMB SHA-256 a969c929b5db15cb2fc1e261e8ae037189224c27dd3c0f5d4de10c01f7c62262.
 
 INV-014 has mean base T count 1; worst error/tolerance 0.625 at x=1; rotation epsilon 5.490335065304092e-14. No actual leaderboard submission asserted.
+
+## INV-013 receipt
+
+Full official PASS; score 2722648.847706178, Q=24, mean Toffoli-like 3276, general rotations 12798, base T=0, 200540928 shots. Same measured score and gate counts as INV-012, so no confirmed improvement from hybrid selection. [Run 48803734354](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48803734354), job 150048328472, tested commit 1193a5ce7e91b05509a415c3da4f52ff4d2ff0af; canonical KMB SHA-256 eb019ea3b93687255904887324a732ec9916304857c8178d7b59d6422817289c.
