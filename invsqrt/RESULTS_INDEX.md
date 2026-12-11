@@ -24,6 +24,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-010 | [Borrowed-bit prefix synthesis and qubit/Toffoli tradeoff](wiki/results/INV-010.md) | Exact reversible synthesis; official evaluation pending |
 
+| INV-011 | [Joint dyadic partition and global parity synthesis](wiki/results/INV-011.md) | Exact structural identities; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
