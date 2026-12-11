@@ -26,6 +26,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-011 | [Joint dyadic partition and global parity synthesis](wiki/results/INV-011.md) | Exact structural identities; official evaluation pending |
 
+| INV-012 | [Parity-anchor elimination and absolute slack optimization](wiki/results/INV-012.md) | Exact interval certificate; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
