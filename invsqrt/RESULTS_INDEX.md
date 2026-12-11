@@ -168,6 +168,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-082 | [Distant reachable-function cancellation](wiki/results/INV-082.md) | Exact cross-nonlinear CCX and phase function equality; full evaluation pending |
 
+| INV-083 | [Rational phase-rank bounds](wiki/results/INV-083.md) | Exact unwrapped displacement certificates and expanded snap search; evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
