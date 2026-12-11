@@ -41,3 +41,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-043: eliminate row-product registers
 
 [Direct controlled-add windows](results/INV-043.md) use reversible MAJ/inverse with conditional sum only, exactly 3n-2 CCX and one clean carry for equal-length addition. Test both operand orientations and full Horner architecture while official INV-042 runs; the new physical Q and score must be measured, not inferred from macro width alone.
+
+## INV-044: hybrid carries and measurement erasure
+
+[Hybrid clean/borrowed carries](results/INV-044.md) prove a 3n-2-s CCX bound with s clean carry stages, reuse unused row-padding bits, and test the complete Horner circuit while INV-043 verifies. Keep prioritizing total width and measured score, not isolated gate savings.
