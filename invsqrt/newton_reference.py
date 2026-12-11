@@ -140,7 +140,7 @@ def build(r,trie,ints,m,cwidth,mode):
     for op in norm.ops:c.add(*op)
     stage('normalize',start);normops=since(c,start)
     start=mark(c);S=ar.take(BSEED+1)
-    ni=max(v[0].bit_length() for v in trie.values())
+    ni=max(r+8+len(S),max(v[0].bit_length() for v in trie.values()))
     ns=max(v[1].bit_length() for v in trie.values())
     A=ar.take(ni);B=ar.take(ns);flags=ar.take(max(d for d,p in trie))
     prepstart=mark(c);lookup(c,trie,A,B,flags)
