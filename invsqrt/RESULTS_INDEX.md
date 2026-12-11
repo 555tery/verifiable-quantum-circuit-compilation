@@ -140,9 +140,11 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-068 | [Clean carry gadget fusion](wiki/results/INV-068.md) | Source-motivated local phase proof; fusion and packing; Full PASS; fewer operations, no charged-cost improvement |
 
-| INV-069 | [Predicate-restricted affine and quadratic phase](wiki/results/INV-069.md) | Exact proof after projected search; official evaluation pending |
+| INV-069 | [Predicate-restricted affine and quadratic phase](wiki/results/INV-069.md) | Exact proof after projected search; Full PASS; unchanged circuit |
 
-| INV-070 | [Affine idle-interval lending](wiki/results/INV-070.md) | Exact endpoint relations and peak-pressure schedule; official evaluation pending |
+| INV-070 | [Affine idle-interval lending](wiki/results/INV-070.md) | Exact endpoint relations and peak-pressure schedule; Full PASS; no width improvement |
+
+| INV-071 | [Fredkin algebra and peak rank diagnostic](wiki/results/INV-071.md) | All-basis and exact promise-domain rewrites; sampled rank lower bounds; evaluation pending |
 
 ## Reference and validation
 

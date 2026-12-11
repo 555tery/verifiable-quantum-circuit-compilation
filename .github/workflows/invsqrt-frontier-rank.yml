@@ -1,0 +1,63 @@
+name: Invsqrt frontier peak affine rank profile
+on:
+  push:
+    branches: [task-1-invsqrt]
+    paths:
+      - 'invsqrt/frontier_rank.py'
+      - '.github/workflows/invsqrt-frontier-rank.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [v155]
+        variant: [rank]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official Kickmix
+        run: python -m pip install kickmix==1.0.0 numpy==2.5.5
+      - name: Wait for pinned source build artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 240); do
+            status=$(gh api repos/${{ github.repository }}/actions/jobs/150288991695 --jq '.conclusion // ""')
+            if [ "$status" = success ]; then exit 0; fi
+            if [ -n "$status" ]; then echo "Source build ended: $status"; exit 1; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-input-${{ matrix.lane }}
+          path: input
+          github-token: ${{ github.token }}
+          run-id: 48871521285
+      - name: Generate candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b4ba2126a1ac435af2ab4e8e8394eb79bdf9dfae1ccb2aad06e5fad177e47608  input/invsqrt.kmb' | sha256sum --check
+          mkdir -p results
+          cp input/acquisition.json results/
+          if [ -d input/LICENSES ]; then cp -r input/LICENSES results/; fi
+          python invsqrt/frontier_rank.py input/invsqrt.kmb results | tee results/generator.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-rank-profile
+          path: results/
+          retention-days: 7

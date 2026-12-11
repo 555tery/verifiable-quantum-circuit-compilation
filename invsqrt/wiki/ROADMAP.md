@@ -153,3 +153,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-070: exact affine idle-interval lending
 
 [Idle lending](results/INV-070.md) targets peak cuts and proves independent endpoint relations rather than only equal functions. Both source-rebuilt baseline and fused variant, with physical packing and full verifier.
+
+## INV-071: Fredkin and peak-rank diagnostic
+
+[Experiment](results/INV-071.md): exact affine swap/toggle decomposition on all-basis and full promised domain; rank lower bound from valid sampled branch states at pressure peaks.
