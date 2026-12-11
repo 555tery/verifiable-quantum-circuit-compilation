@@ -25,3 +25,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## Structural milestone INV-039
 
 [Modular Newton anchor](results/INV-039.md): recover V from seed and 10–11 low input bits using a coarse inverse-square anchor; independently compute the fine correction from a modular residue and low-window Taylor/Horner polynomial. Full normalized-grid experiments certify 25-bit logical seed/residue codes, including reduced precision. Next prove an efficient coherent lifting/erasure and short-product circuit; logical width alone is not a physical resource bound.
+
+## INV-040 implementation checkpoint
+
+[Full reversible Newton reference](results/INV-040.md) is the first measured-circuit attempt after the architecture reset. Run unchanged official verifier while developing structural improvements. Separate actual full-circuit scores from component bounds, and use stage counts to select the next bottleneck. Retain the incumbent until a better full PASS.
