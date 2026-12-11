@@ -64,7 +64,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-030 | [Block ANF rank factorization of QROM](wiki/results/INV-030.md) | Exact local rank decomposition; official evaluation pending |
 
-| INV-031 | [Global ANF slices and streamed monomial controls](wiki/results/INV-031.md) | Exact global slice factorization; official evaluation pending |
+| INV-031 | [Global ANF slices and streamed monomial controls](wiki/results/INV-031.md) | Exact global slice factorization; [Full official PASS](wiki/BENCHMARKS.md) |
 
 | INV-032 | [Output-space basis optimization of mixed tensor](wiki/results/INV-032.md) | Exact mixed tensor factorization; official evaluation pending |
 
