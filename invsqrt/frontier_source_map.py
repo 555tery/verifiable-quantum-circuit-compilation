@@ -20,3 +20,21 @@ for p in sorted(root.rglob('*.py')):
         print(json.dumps(row),flush=True)
 Path('source-map.json').write_text(json.dumps(rows,indent=2))
 print('files with arithmetic symbols:',len(rows))
+
+# Selected exact source spans for the next structural review. Keep in
+# transient CI logs/artifacts only; do not copy source into our git tree.
+targets={'st_div1','st_divL','div2_input','_fc2_parity_carry','_lend_wires',
+         '_install_afflend','_r62_unadd','div2_any','div2_true','div_trace'}
+selected=[]
+for row in rows:
+    p=root/row['path']
+    if not any(x in p.name for x in ('invsqrt_fc_g8.py','invsqrt_fc2_patch_h1c.py','r54_inv_tail_dc.py')):continue
+    s=p.read_text(errors='replace').splitlines()
+    for f in row['functions']:
+        if f['name'] not in targets:continue
+        record=dict(path=row['path'],sha256=row['sha256'],name=f['name'],
+                    start=f['line'],end=f['end'],source='\n'.join(s[f['line']-1:f['end']]))
+        selected.append(record)
+        print(json.dumps(record),flush=True)
+Path('source-map.json').write_text(json.dumps(dict(inventory=rows,selected=selected),indent=2))
+print('targeted source functions:',len(selected))
