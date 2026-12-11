@@ -117,3 +117,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-061: short residual product and live ranges
 
 [Split signed residual](results/INV-061.md) uses three constant low bits of delta, a nine-bit signed low accumulator, and a ten-bit high residual. Remove centering flags before interpolation and compare unloading slope before multiplication. Full-domain exact phase unchanged; test against INV-060 and incumbent.
+
+## INV-062: optimize the actual public frontier
+
+[Attributed frontier reproduction](results/INV-062.md) replaces isolated architecture tuning with a pinned source rebuild of v155 and research-only pinned artifact acquisition of ozertuu. Apply prior reachable-state/measurement-erasure/parity equivalence directly to those circuits. Separate own results, external baseline reproduction, and derived results; preserve licensing and source provenance. No contest submission without eligibility check.

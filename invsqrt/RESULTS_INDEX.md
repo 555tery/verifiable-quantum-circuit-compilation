@@ -126,6 +126,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-061 | [Exact split signed residual](wiki/results/INV-061.md) | Exact residual decomposition; full-domain checks; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
+| INV-062 | [Attributed frontier reproduction and reachable rewrite](wiki/results/INV-062.md) | Source-rebuild and public artifact hash pins; direct optimization; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
