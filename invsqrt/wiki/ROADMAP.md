@@ -57,3 +57,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-047: independent weighted phase blocks
 
 [Disjoint weight blocks](results/INV-047.md) combine split-slope arithmetic with deferred joint lookup cleanup and exact phase factorization; screen width and rotation tradeoffs using actual gates. Compare an unsplit control as well as smaller blocks, and keep the incumbent unless a new full PASS improves score.
+
+## INV-048: stream coefficient digits
+
+[Streamed digits and cyclic phase](results/INV-048.md) replace a full C register by short chunks and generalize INV-036 to the current fine-grid phase words; test actual resources with deferred measurement correction. The new primitives may trade lookups for lower Q; compare against whole-word and padded controls.
