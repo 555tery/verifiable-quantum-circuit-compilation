@@ -12,10 +12,10 @@ Use original verifier JSON for measured scores and distinguish single-shot, full
 
 | Comparator | Standalone invsqrt cost | Evidence |
 |---|---:|---|
-| Our best full official PASS (INV-018) | 652017.4663401165 | [Run 48811404773](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48811404773) |
-| Best identified public external measurement (ozertuu lineage, Q=36) | 60127.786384860774 | [December 10 external receipt](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-12-10-exp163-hybrid-chemistry.json); not independently reproduced by us or established as the absolute global record |
+| Our best full official PASS (INV-020) | 445855.29898710357 | [Run 48813296062](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48813296062) |
+| Best identified public external measurement (ozertuu lineage, Q=36) | 60127.786384860774 | [December 10 external receipt](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-12-10-exp163-hybrid-chemistry.json), rechecked December 11; not independently reproduced by us or established as the absolute global record |
 
-INV-018 improves our previous confirmed best INV-017 by 39.4032%. It remains 10.8439 times the identified external cost; a further 90.7782% reduction would tie that reference. INV-019 and INV-020 are not included until their full official PASS receipts are available. See [comparison policy](CONTRIBUTING.md).
+INV-020 improves on INV-019 by 13.5746% and on the previous report's confirmed record INV-018 by 31.6191%. It remains 7.4151 times the identified external cost; a further 86.5141% reduction would tie that reference. INV-021 is pending. See [comparison policy](CONTRIBUTING.md).
 
 ## Full official receipts (2026-12-11)
 
@@ -61,3 +61,12 @@ Full official PASS; score 1075993.3527318884, Q=83, mean Toffoli-like 3606, gene
 ## INV-018 receipt
 
 Full official PASS; score 652017.4663401165, Q=69, mean Toffoli-like 2658, general rotations 904, base T=1, 200540928 shots, worst error/tolerance 0.7533003413700022 at x=1060863; rotation epsilon 4.961356599358235e-14. [Run 48811404773](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48811404773), job 150075434331, tested commit c19520be64bca2b9120083507c8491a2aa55f71b; canonical KMB SHA-256 4d6b29266a3c3672ac9ebce9ed09e66a794a6cc0cf3b7e39ac9c7185ed7844be.
+
+## INV-019 and INV-020 receipts
+
+| Candidate | Score | Q | Mean Toffoli-like | General rotations | Shots | Run |
+|---|---:|---:|---:|---:|---:|---|
+| INV-019 | 515884.7255993583 | 79 | 3046 | 472 | 200540928 | [48812283318](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48812283318) |
+| INV-020 | 445855.29898710357 | 79 | 3021 | 358 | 200540928 | [48813296062](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48813296062) |
+
+Both full official PASS, base T=1, worst error/tolerance 0.7533003413700022 at x=1060863. INV-019 tested commit b5d041a7a6f6229f6c7658fe967bb0afc5b7e8c3; job 150078573471; rotation epsilon 9.502259249618314e-14; KMB SHA-256 f7c367f7ebddcf09b9520e77996b6d04bfb03bbe5d4f2b0dc7538b54b4e28315. INV-020 tested commit 2f98bd1c3d959c72a22f1191d7df03474a696547; job 150082142010; rotation epsilon 1.2528118340278896e-13; KMB SHA-256 85fdd1d28c5adcc821bc7f8d92915a561aa72ebfad8e2eaae459de08617d8e69. INV-020 removed 168 zero product predicates and folded 15 into existing wires. Exact 64-bit phase equivalence certified by the generators on all 2^22 inputs.

@@ -40,9 +40,9 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-018 | [Weighted Boolean monomial filtration and square compression](wiki/results/INV-018.md) | Exact minimax error within restricted family; arithmetic KMX; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-019 | [Exact phase compression by Boolean carry identities](wiki/results/INV-019.md) | Exact algebraic identity and restricted synthesis; official evaluation pending |
+| INV-019 | [Exact phase compression by Boolean carry identities](wiki/results/INV-019.md) | Exact algebraic identity and restricted synthesis; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-020 | [Support quotient and weighted carry synthesis](wiki/results/INV-020.md) | Exact algebraic identities and restricted dynamic program; official evaluation pending |
+| INV-020 | [Support quotient and weighted carry synthesis](wiki/results/INV-020.md) | Exact algebraic identities and restricted dynamic program; [Full official PASS](wiki/BENCHMARKS.md) |
 
 | INV-021 | [Affine residual folding and heterogeneous precision](wiki/results/INV-021.md) | Exact algebraic identity and rational error certificate; official evaluation pending |
 
