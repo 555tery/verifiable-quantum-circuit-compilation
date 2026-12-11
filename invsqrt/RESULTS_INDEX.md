@@ -58,6 +58,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-027 | [Row-local compensation and common dyadic lattice](wiki/results/INV-027.md) | Exact restricted feasibility and divisibility theorems; official evaluation pending |
 
+| INV-028 | [Joint coefficient lattice synthesis](wiki/results/INV-028.md) | Exact restricted intercept feasibility and linear obstruction; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
