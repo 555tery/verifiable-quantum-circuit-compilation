@@ -1,10 +1,10 @@
-name: Invsqrt frontier affine and branch rewrite
+name: Invsqrt frontier lifetime packing
 on:
   push:
     branches: [task-1-invsqrt]
     paths:
       - 'invsqrt/frontier_affine.py'
-      - 'invsqrt/frontier_rewrite.py'
+      - 'invsqrt/frontier_pack.py'
       - '.github/workflows/invsqrt-frontier-affine.yml'
   workflow_dispatch:
 permissions:
@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         lane: [v155]
-        variant: [reachable, affine, gaussian]
+        variant: [zero, duplicate]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,12 +55,10 @@ jobs:
           mkdir -p results
           cp input/acquisition.json results/
           if [ -d input/LICENSES ]; then cp -r input/LICENSES results/; fi
-          if [ "${{ matrix.variant }}" = reachable ]; then
-            python invsqrt/frontier_rewrite.py input/invsqrt.kmb results | tee results/generator.log
-          elif [ "${{ matrix.variant }}" = gaussian ]; then
-            python invsqrt/frontier_affine.py input/invsqrt.kmb results --gaussian | tee results/generator.log
+          if [ "${{ matrix.variant }}" = duplicate ]; then
+            python invsqrt/frontier_pack.py input/invsqrt.kmb results --duplicate | tee results/generator.log
           else
-            python invsqrt/frontier_affine.py input/invsqrt.kmb results | tee results/generator.log
+            python invsqrt/frontier_pack.py input/invsqrt.kmb results | tee results/generator.log
           fi
       - uses: actions/checkout@v4
         with:

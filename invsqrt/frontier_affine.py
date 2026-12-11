@@ -17,7 +17,7 @@ def fmt(a):
         v=format(Decimal(a.numerator)/Decimal(a.denominator),'f')
         assert Fraction(v)==a
         return v if '.' in v else v+'.0'
-def rewrite(lines,q,inputs,gaussian=False):
+def rewrite(lines,q,inputs,gaussian=False,trace=None):
     # All 2^22 assignments, rather than a verifier sample.
     n=1<<len(inputs);mask=(1<<n)-1;x=np.arange(n,dtype=np.uint32)
     w=[0]*q
@@ -108,8 +108,23 @@ def rewrite(lines,q,inputs,gaussian=False):
             counts['gaussian_forms']+=1
             return c,ks
         return None
+    cached=[None]*q;hashes=[None]*q
+    def snapshot():
+        if trace is None:return
+        zero=sum(1<<k for k,u in enumerate(w) if u==0)
+        groups={}
+        if not stack:
+            for k,u in enumerate(w):
+                if not isinstance(u,int) or u==0:continue
+                if cached[k] is not u:cached[k]=u;hashes[k]=hash(u)
+                bucket=groups.setdefault(hashes[k],[])
+                group=next((g for g in bucket if w[g[0]]==u),None)
+                if group is None:bucket.append([k])
+                else:group.append(k)
+        trace.append((len(out),zero,[g for bucket in groups.values() for g in bucket if len(g)>1],len(stack)))
     def line_for(op,qs,cond=''):return op+' '+' '.join('q'+str(k) for k in qs)+cond
     for raw in lines:
+        snapshot()
         s=raw.split('#',1)[0].strip()
         if not s:emit(raw);continue
         tok=s.split();op=tok[0]
@@ -190,7 +205,8 @@ def rewrite(lines,q,inputs,gaussian=False):
         # Fail closed rather than treating an unsupported gate as diagonal.
         raise ValueError('unsupported KMX operation: '+s[:200])
     assert not stack
-    return [s for s in out if s],dict(counts),sum(isinstance(v,int) for v in w)
+    snapshot()
+    return (out if trace is not None else [s for s in out if s]),dict(counts),sum(isinstance(v,int) for v in w)
 
 def test():
     # Two distinct branch-conditioned toggles cancel exactly, even with a

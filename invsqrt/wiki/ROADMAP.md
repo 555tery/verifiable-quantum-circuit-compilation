@@ -125,3 +125,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-063: affine frontier gate synthesis
 
 [Affine frontier rewrite](results/INV-063.md) generalizes reachable CCX/CCZ replacements to two-wire affine forms and recovers knowledge after paired measurement-conditioned operations. Use pinned v155 source build from INV-062; compare official scores separately from baseline and own incumbent.
+
+## INV-064: physical packing on actual frontier
+
+[Lifetime packing](results/INV-064.md) reuses globally zero wires, optionally compresses equal deterministic functions and restores physical input mapping. Test two variants of actual v155 instead of further local arithmetic tuning.

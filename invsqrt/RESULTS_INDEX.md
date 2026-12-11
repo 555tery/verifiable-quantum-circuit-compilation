@@ -130,6 +130,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-063 | [Affine frontier rewrite and symbolic branch recovery](wiki/results/INV-063.md) | Exact affine gate substitutions and bounded symbolic measurement tracking; official evaluation pending |
 
+| INV-064 | [Certified physical lifetime packing](wiki/results/INV-064.md) | Exact zero reuse and duplicate quotient with conditional scopes; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
