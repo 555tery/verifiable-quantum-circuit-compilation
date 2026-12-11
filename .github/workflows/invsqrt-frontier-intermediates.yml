@@ -1,0 +1,121 @@
+name: Invsqrt INV-079 intermediate source circuit screening
+on:
+  push:
+    branches: [task-1-invsqrt]
+    paths:
+      - 'invsqrt/frontier_intermediates.py'
+      - '.github/workflows/invsqrt-frontier-intermediates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [v155]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch and hash-pin public input
+        run: python invsqrt/frontier_fetch.py ${{ matrix.lane }}
+      - name: Rebuild Apache source in isolated container
+        if: matrix.lane == 'v155'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-input/build
+          # Install dependency before mounting source; execute upstream with
+          # no network, no repository checkout, no credentials, no capabilities.
+          docker build -t isr-python:local - <<'DOCKER'
+          FROM python:3.13
+          RUN python -m pip install numpy==2.5.5 scipy
+          DOCKER
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" -e HOME=/tmp -e VERIFY=0 -e S5LEND=1 \
+            -v "$PWD/frontier-input/source:/source" -v "$PWD/frontier-input/build:/out" \
+            -w /source/isr_source isr-python:local python -B build.py /out
+          echo 'b4ba2126a1ac435af2ab4e8e8394eb79bdf9dfae1ccb2aad06e5fad177e47608  frontier-input/build/invsqrt.kmb' | sha256sum --check
+          cp frontier-input/build/invsqrt.kmb frontier-input/
+          cp frontier-input/build/isr_build_log.json frontier-input/
+          cp -r frontier-input/build/LICENSES frontier-input/
+      - name: Screen generated intermediates
+        run: |
+          python -m pip install kickmix==1.0.0 numpy==2.5.5
+          python invsqrt/frontier_intermediates.py frontier-input/source frontier-input/invsqrt.kmb screened
+          cp -r frontier-input/LICENSES screened/
+          cp frontier-input/acquisition.json screened/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-intermediate-screen
+          path: screened/
+          retention-days: 7
+  evaluate:
+    needs: acquire
+    if: ${{ success() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [v155]
+        variant: [cost, width]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official Kickmix
+        run: python -m pip install kickmix==1.0.0 numpy==2.5.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-intermediate-screen
+          path: input
+      - name: Generate candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cp input/${{ matrix.variant }}/invsqrt.kmb results/
+          cp input/${{ matrix.variant }}/selection.json results/
+          cp input/inventory.json input/acquisition.json results/
+          cp -r input/LICENSES results/
+      - uses: actions/checkout@v4
+        with:
+          repository: qarena-ai/invsqrt
+          ref: 6ac78ec5ace6dfd5831ccac2547041408f5d8278
+          path: official
+          persist-credentials: false
+      - name: Check verifier provenance
+        run: |
+          cd official
+          echo 'ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a  verifiers/invsqrt/verify_submission_invsqrt.py' | sha256sum --check
+          echo 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  verifiers/LICENSE.txt' | sha256sum --check
+          cp verifiers/LICENSE.txt ../results/verifier-LICENSE.txt
+          cp NOTICE ../results/verifier-NOTICE
+      - name: Full-domain single-shot diagnostic
+        shell: bash
+        run: |
+          salt=$(python -c 'import secrets; print(secrets.token_hex(16))')
+          echo "$salt" > results/salt-1.txt
+          python -u official/verifiers/invsqrt/verify_submission_invsqrt.py results/invsqrt.kmb --shots-per-x 1 --batch-size 292 --salt "$salt" --max-workers 4 | tee results/official-1.json
+          python -c "import json; d=json.load(open('results/official-1.json')); assert d['status']=='PASS' and d['verified_shots']==3133452"
+      - name: Full official protocol (64 shots per input)
+        shell: bash
+        run: |
+          salt=$(python -c 'import secrets; print(secrets.token_hex(16))')
+          echo "$salt" > results/salt-64.txt
+          python -u official/verifiers/invsqrt/verify_submission_invsqrt.py results/invsqrt.kmb --salt "$salt" --max-workers 4 | tee results/official-64.json
+          python -c "import json; d=json.load(open('results/official-64.json')); assert d['status']=='PASS' and d['verified_shots']==200540928"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-intermediate-${{ matrix.variant }}
+          path: results/
+          retention-days: 7
