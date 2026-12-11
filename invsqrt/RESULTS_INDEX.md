@@ -46,6 +46,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-021 | [Affine residual folding and heterogeneous precision](wiki/results/INV-021.md) | Exact algebraic identity and rational error certificate; official evaluation pending |
 
+| INV-022 | [Affine-span quotient and global phase collection](wiki/results/INV-022.md) | Exact algebraic rewrite; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
