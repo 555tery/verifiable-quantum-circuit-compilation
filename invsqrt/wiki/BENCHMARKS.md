@@ -15,7 +15,7 @@ Use original verifier JSON for measured scores and distinguish single-shot, full
 | Our best full official PASS (INV-031) | 275031.59618394874 | [Run 48828473329](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48828473329) |
 | Best previously identified public external measurement (ozertuu lineage, Q=36) | 60127.786384860774 | [December 10 external receipt](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-12-10-exp163-hybrid-chemistry.json); not independently reproduced or proved global record |
 
-INV-031 improves the preceding confirmed best INV-028 by 1.4879%. It remains 4.5741 times the identified external cost; a further 78.1379% reduction would tie that reference. INV-029 full PASS but worse than the record. INV-030 full PASS but not better than INV-031; INV-032 full PASS but not better than INV-031; INV-033 full PASS but not better than INV-031; INV-034 pending. See [comparison policy](CONTRIBUTING.md).
+INV-031 improves the preceding confirmed best INV-028 by 1.4879%. It remains 4.5741 times the identified external cost; a further 78.1379% reduction would tie that reference. INV-029 full PASS but worse than the record. INV-030 full PASS but not better than INV-031; INV-032 full PASS but not better than INV-031; INV-033 full PASS but not better than INV-031; INV-034 full PASS but not better than INV-031. See [comparison policy](CONTRIBUTING.md).
 
 ## Full official receipts (2026-12-11)
 
@@ -121,3 +121,7 @@ Full official PASS; score 278804.07211754663, Q=72, CCX=2165, R=233, T=1, 200540
 ## INV-033 receipt
 
 Full official PASS; score 279020.07211754663, Q=72, CCX=2168, R=233, T=1, 200540928 shots. Selected contraction_collected, fully resident balanced split, exact minimum rank sum 70 (original 85), 22 monomial scratch slots, 63 distinct high forms. Worst ratio 0.853334227696719 at x=16639; epsilon 1.247128136511712e-13. [Run 48830489260](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48830489260), job 150143251842, tested commit 5a25069c38b43f7fcf9b4f7d51140e30e34297fa, KMB SHA-256 1e1bc61b8d43384787af60dd61e91ede131ae05e7fc38936f6ea9121e90f41c3. No new record.
+
+## INV-034 receipt
+
+Full official PASS; score 280294.3250279184, Q=73, CCX=2170, R=228, T=1, 200540928 shots. Selected contraction_collected, fully resident balanced split, minimum output basis sum 70, shared rank-one count 67, 61 high forms, 23 auxiliary slots. Worst ratio 0.853334227696719 at x=16639; epsilon 1.274477437751004e-13. [Run 48832467747](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48832467747), job 150150251526, tested commit f6585d5b52eee46bb1ccff0ee2f23eb7d58e351e, canonical KMB SHA-256 412f2234a4bcee2c09d3ead8a21921bef12aa57ade948dcb0fde2ec8b19000e2. No new record.

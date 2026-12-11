@@ -70,7 +70,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-033 | [Exact minimum rank basis and batched forms](wiki/results/INV-033.md) | Exact restricted optimum; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-034 | [Shared rank-one extraction beyond the matrix space](wiki/results/INV-034.md) | Exact decrement theorem; constructive CP upper bound; official evaluation pending |
+| INV-034 | [Shared rank-one extraction beyond the matrix space](wiki/results/INV-034.md) | Exact decrement theorem; constructive CP upper bound; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-035 | [Resource barrier and reversible phase-coordinate recoding](wiki/results/INV-035.md) | Analytical architecture reset; exact encoding theorem; no full circuit yet |
 
