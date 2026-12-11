@@ -37,3 +37,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-042: direct Horner alternative
 
 [Correlated nested windows](results/INV-042.md) avoid seed and Newton residual stages measured as expensive in INV-040. Fit intercepts jointly against both actual truncations, compare fused and split accumulator circuits, certify and run original full verifier while pursuing compact lifting. Retain all comparisons and do not promote a proxy as score.
+
+## INV-043: eliminate row-product registers
+
+[Direct controlled-add windows](results/INV-043.md) use reversible MAJ/inverse with conditional sum only, exactly 3n-2 CCX and one clean carry for equal-length addition. Test both operand orientations and full Horner architecture while official INV-042 runs; the new physical Q and score must be measured, not inferred from macro width alone.

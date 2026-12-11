@@ -88,6 +88,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-042 | [Correlated Horner windows and split phase accumulator](wiki/results/INV-042.md) | Exact intercept feasibility and split phase theorem; full-domain experiment; official evaluation pending |
 
+| INV-043 | [Direct controlled-add product windows](wiki/results/INV-043.md) | Structural controlled-adder theorem; exhaustive macro experiments; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
