@@ -62,11 +62,13 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-029 | [Adaptive affine approximation and joint lookup](wiki/results/INV-029.md) | Exact local feasibility; square-free architecture; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-030 | [Block ANF rank factorization of QROM](wiki/results/INV-030.md) | Exact local rank decomposition; official evaluation pending |
+| INV-030 | [Block ANF rank factorization of QROM](wiki/results/INV-030.md) | Exact local rank decomposition; [Full official PASS](wiki/BENCHMARKS.md) |
 
 | INV-031 | [Global ANF slices and streamed monomial controls](wiki/results/INV-031.md) | Exact global slice factorization; [Full official PASS](wiki/BENCHMARKS.md) |
 
 | INV-032 | [Output-space basis optimization of mixed tensor](wiki/results/INV-032.md) | Exact mixed tensor factorization; official evaluation pending |
+
+| INV-033 | [Exact minimum rank basis and batched forms](wiki/results/INV-033.md) | Exact restricted optimum; official evaluation pending |
 
 ## Reference and validation
 
