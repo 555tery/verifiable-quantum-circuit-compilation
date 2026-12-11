@@ -36,3 +36,7 @@ INV-014 has mean base T count 1; worst error/tolerance 0.625 at x=1; rotation ep
 ## INV-013 receipt
 
 Full official PASS; score 2722648.847706178, Q=24, mean Toffoli-like 3276, general rotations 12798, base T=0, 200540928 shots. Same measured score and gate counts as INV-012, so no confirmed improvement from hybrid selection. [Run 48803734354](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48803734354), job 150048328472, tested commit 1193a5ce7e91b05509a415c3da4f52ff4d2ff0af; canonical KMB SHA-256 eb019ea3b93687255904887324a732ec9916304857c8178d7b59d6422817289c.
+
+## INV-015 receipt
+
+Full official PASS; score 1300359.0047366032, Q=89, mean Toffoli-like 5253, general rotations 1249, base T=1, 200540928 shots. Removed 4599 Toffoli versus INV-014, exact score reduction 409311, unchanged rotation epsilon 5.490335065304092e-14 and worst ratio 0.625. [Run 48809145042](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48809145042), job 150067534365, tested commit 5e72250aa658f63785630630f64d9b0ad399826b; canonical KMB SHA-256 b767527c6aeb0dee02314dd15aa31590277dc8b68534ca132c06503e08fe0d90.
