@@ -4,6 +4,7 @@ on:
     branches: [task-1-invsqrt]
     paths:
       - 'invsqrt/frontier_affine.py'
+      - 'invsqrt/frontier_rewrite.py'
       - '.github/workflows/invsqrt-frontier-affine.yml'
   workflow_dispatch:
 permissions:
@@ -17,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         lane: [v155]
-        variant: [affine]
+        variant: [reachable, affine]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,8 +55,8 @@ jobs:
           mkdir -p results
           cp input/acquisition.json results/
           if [ -d input/LICENSES ]; then cp -r input/LICENSES results/; fi
-          if [ "${{ matrix.variant }}" = baseline ]; then
-            cp input/invsqrt.kmb results/invsqrt.kmb
+          if [ "${{ matrix.variant }}" = reachable ]; then
+            python invsqrt/frontier_rewrite.py input/invsqrt.kmb results | tee results/generator.log
           else
             python invsqrt/frontier_affine.py input/invsqrt.kmb results | tee results/generator.log
           fi

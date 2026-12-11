@@ -40,7 +40,7 @@ def rewrite(lines,q,inputs):
         s=raw.split('#',1)[0].strip()
         if not s:emit(raw);continue
         tok=s.split();op=tok[0]
-        if op in ('APPEND_TO_REGISTER','REGISTER'):emit(raw);continue
+        if op in ('APPEND_TO_REGISTER','REGISTER','INFO_TAG'):emit(raw);continue
         cond=''
         if 'if' in tok:
             j=tok.index('if');assert len(tok)==j+2 and re.fullmatch(r'b\d+',tok[j+1]),s
@@ -85,7 +85,7 @@ def rewrite(lines,q,inputs):
                     parities[key]=(j,v,angle,k);counts['equal_parity_phase_merge']+=1;continue
                 parities[key]=(len(out),v,a,qs[0])
             emit(raw);continue
-        if op in ('Z','S','S_DAG','T','T_DAG','CZ','CCZ'):
+        if op in ('NEG','Z','S','S_DAG','T','T_DAG','CZ','CCZ'):
             if op=='CCZ' and len(qs)==3:
                 a,b,t=qs;v=AND(AND(w[a],w[b]),w[t])
                 if v==0:counts['zero_ccz']+=1;continue
@@ -117,6 +117,7 @@ def main():
     lines=(out/'baseline.kmx').read_text().splitlines()
     inputs=[int(m.group(1)) for s in lines if (m:=re.fullmatch(r'APPEND_TO_REGISTER q(\d+) r0',s.strip()))]
     assert len(inputs)==22 and len(set(inputs))==22
+    print(json.dumps(dict(instruction_census=dict(Counter(s.split()[0] for s in lines if s.strip() and not s.lstrip().startswith('#'))))),flush=True)
     new,counts,known=rewrite(lines,baseline.num_qubits,inputs)
     (out/'invsqrt.kmx').write_text('\n'.join(new)+'\n')
     c=km.Circuit.from_file(str(out/'invsqrt.kmx'),format='kmx')
