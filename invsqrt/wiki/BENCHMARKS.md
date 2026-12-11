@@ -221,3 +221,10 @@ Full official PASS 62993.53111006195, Q39, mean CCX1376.3750132092737, max1490, 
 ## INV-063 Gaussian receipt — no gate improvement
 
 Full official PASS 62993.532106546816, Q39, mean CCX1376.3750387601676, max1490, R33, T1, 200540928 shots, epsilon 2.0078976789777427e-13, worst ratio .9996661710609854 x89. Run [48874172240](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48874172240), job 150298336049, tested commit 4dd876682c198da6c58c67e9beb80d8a3bc27a26. Candidate canonical KMB SHA-256 b4ba2126a1ac435af2ab4e8e8394eb79bdf9dfae1ccb2aad06e5fad177e47608 IDENTICAL to v155; 516 symbolic branch recoveries, 17 deterministic final wires, no gate rewrites. Score differences from baseline are measurement sampling, not optimization. Other variants still running when checked.
+
+## INV-064 packing receipt — no width improvement
+
+Both variants full official PASS, 200540928 shots each, tested commit d880d643ab72d7a6eeee44dcdcec3e5305ab1336, [run 48875138392](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48875138392). No reduction in physical Q or static Toffoli. Compare independently reproduced v155 62993.53111006195 and external 60127.786384860774. Small score variation is measurement sampling, not optimization.
+
+- evaluate (v155, duplicate): job 150301725009; score 62993.53407715204, Q39, mean CCX 1376.3750892885068, max 1490, R33, T1, eps 2.0078976789777427e-13, worst 0.9996661710609854 at x89, KMB 5bd58581fc19fe1b1bd8a97e03d1060a74d991a173798893d51c8f918b8d67a6; packing {"zero_allocations":1252,"alias_merges":428,"alias_copies":428,"zero_releases":1252,"final_swaps":14}; ops 25478.
+- evaluate (v155, zero): job 150301725383; score 62993.547002089734, Q39, mean CCX 1376.3754206971655, max 1490, R33, T1, eps 2.0078976789777427e-13, worst 0.9996661710609854 at x89, KMB 9a0eae8baa892c21c9e5fb3386f3babfe4bfb69bb77902177de7954067061f60; packing {"zero_allocations":1252,"zero_releases":1252,"final_swaps":3}; ops 24611.
