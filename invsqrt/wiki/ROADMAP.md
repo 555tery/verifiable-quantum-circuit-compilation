@@ -9,3 +9,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 3. **External source architecture audit.** Inspect the public licensed v155 generator, reproduce independently if possible, profile stage resource counts, and document ideas with attribution. Current evidence is a published hash-matched rebuild receipt, not our own source audit.
 4. **Resource screening before implementation.** Aim Q=35–40, R=32–64, then calculate CCX allowance using a certified slack and the official formula. Intermediate milestone Q<=44, R<=100; do not treat these targets as achieved. Explore multiple architecture families and reject poor bounds early.
 5. Keep mathematical full-domain error certificates and exact all-branch restoration. For every runnable selected candidate run the unchanged official single-shot and full 64-shot verifier and record immutable receipts. No optimizer or verifier exploits.
+
+## Structural milestone INV-036
+
+[Compact cyclic phase extraction](results/INV-036.md) separates the encoder from the phase layer: 33 qubits, at most 246 CCX, 32 general rotations and one T for the phase layer alone, with a normalized code spending at most half the tolerance. Prioritize a constructive encoder/decoder fitting the remaining modeled budget (~1357 CCX total at Q=33). Do not require nearest rounding if another admissible monotone code is simpler. Prefer structural lemmas and resource bounds to further small local optimizations; implement full candidates once the architecture has a defensible resource path.

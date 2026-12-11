@@ -74,6 +74,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-035 | [Resource barrier and reversible phase-coordinate recoding](wiki/results/INV-035.md) | Analytical architecture reset; exact encoding theorem; no full circuit yet |
 
+| INV-036 | [Cyclic phase extraction from compact normalized coordinates](wiki/results/INV-036.md) | Structural encoding and phase-extraction theorem; proved component resource upper bounds |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
