@@ -45,3 +45,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-044: hybrid carries and measurement erasure
 
 [Hybrid clean/borrowed carries](results/INV-044.md) prove a 3n-2-s CCX bound with s clean carry stages, reuse unused row-padding bits, and test the complete Horner circuit while INV-043 verifies. Keep prioritizing total width and measured score, not isolated gate savings.
+
+## INV-045: split variable slope
+
+[Split-slope fine-grid model](results/INV-045.md) reduces the simultaneously live variable slope and eliminates integer rounding coupling between phase terms. Compare the three phase decompositions and two arithmetic primitives using official scores. INV-043 shrank Q by ten but did not improve total cost; pursue architecture-level elimination of live words.
