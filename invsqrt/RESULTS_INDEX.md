@@ -44,6 +44,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-020 | [Support quotient and weighted carry synthesis](wiki/results/INV-020.md) | Exact algebraic identities and restricted dynamic program; official evaluation pending |
 
+| INV-021 | [Affine residual folding and heterogeneous precision](wiki/results/INV-021.md) | Exact algebraic identity and rational error certificate; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
