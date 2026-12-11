@@ -49,3 +49,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-045: split variable slope
 
 [Split-slope fine-grid model](results/INV-045.md) reduces the simultaneously live variable slope and eliminates integer rounding coupling between phase terms. Compare the three phase decompositions and two arithmetic primitives using official scores. INV-043 shrank Q by ten but did not improve total cost; pursue architecture-level elimination of live words.
+
+## INV-046: deferred shared lookup correction
+
+[Deferred joint erasure](results/INV-046.md) replaces repeated coefficient restoration by a single shared ANF/prefix correction after arithmetic. Test rank-factorized forward loading and hybrid arithmetic with full-domain outcome-phase certification. This targets repeated lookup work, not the unresolved full in-place encoder.

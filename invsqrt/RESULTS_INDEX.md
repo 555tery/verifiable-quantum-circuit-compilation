@@ -94,6 +94,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-045 | [Split variable slope and fine-grid phase](wiki/results/INV-045.md) | Structural split theorem; exact full-domain experiments; official evaluation pending |
 
+| INV-046 | [Deferred joint lookup erasure](wiki/results/INV-046.md) | Structural shared-correction theorem; exact prefix resource counts; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
