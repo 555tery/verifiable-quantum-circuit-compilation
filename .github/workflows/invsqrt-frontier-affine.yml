@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         lane: [v155]
-        variant: [reachable, affine]
+        variant: [reachable, affine, gaussian]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,6 +57,8 @@ jobs:
           if [ -d input/LICENSES ]; then cp -r input/LICENSES results/; fi
           if [ "${{ matrix.variant }}" = reachable ]; then
             python invsqrt/frontier_rewrite.py input/invsqrt.kmb results | tee results/generator.log
+          elif [ "${{ matrix.variant }}" = gaussian ]; then
+            python invsqrt/frontier_affine.py input/invsqrt.kmb results --gaussian | tee results/generator.log
           else
             python invsqrt/frontier_affine.py input/invsqrt.kmb results | tee results/generator.log
           fi

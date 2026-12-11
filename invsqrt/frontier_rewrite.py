@@ -24,6 +24,7 @@ def rewrite(lines,q,inputs):
     for j,k in enumerate(inputs):w[k]=pack((x>>j)&1)
     out=[];counts=Counter();parities={}
     label=max([int(z) for line in lines for z in re.findall(r'\bb(\d+)\b',line)]+[-1])+1
+    depth=0
     def emit(s):out.append(s)
     def val(k):return w[k]
     def AND(a,b):
@@ -32,7 +33,7 @@ def rewrite(lines,q,inputs):
         return a&b
     def XOR(a,b):return None if a is None or b is None else a^b
     def update(t,v,conditional):
-        if not conditional:w[t]=v
+        if not conditional and not depth:w[t]=v
         elif w[t] is None or v!=w[t]:w[t]=None
     def change(t,v,conditional):update(t,XOR(w[t],v),conditional)
     def line_for(op,qs,cond=''):return op+' '+' '.join('q'+str(k) for k in qs)+cond
@@ -46,6 +47,11 @@ def rewrite(lines,q,inputs):
             j=tok.index('if');assert len(tok)==j+2 and re.fullmatch(r'b\d+',tok[j+1]),s
             cond=' if '+tok[j+1];tok=tok[:j]
         qs=[int(t[1:]) for t in tok[1:] if re.fullmatch(r'q\d+',t)]
+        if op=='PUSH_CONDITION':
+            depth+=1;emit(raw);continue
+        if op=='POP_CONDITION':
+            assert depth>0;depth-=1;emit(raw);continue
+        if op=='BIT_INVERT':emit(raw);continue
         if op in ('X','CX','CCX','SWAP','CSWAP'):
             assert len(qs)=={'X':1,'CX':2,'CCX':3,'SWAP':2,'CSWAP':3}[op]
             if op=='X':change(qs[0],mask,cond)
@@ -64,7 +70,7 @@ def rewrite(lines,q,inputs):
                         if w[k]!=v:emit(line_for('X',[t],cond))
                         emit(line_for('CX',[k,t],cond))
                         change(t,v,cond);counts['affine_product_ccx']+=1;continue
-                if not cond and v is not None and w[t]==v and t not in inputs:
+                if not cond and not depth and v is not None and w[t]==v and t not in inputs:
                     # Reuse INV-016/031 measurement-erasure identity. Fresh
                     # outcome is immediately corrected, for either branch.
                     emit(f'HMR q{t} b{label}');emit(f'CZ q{a} q{b} if b{label}')
@@ -83,7 +89,7 @@ def rewrite(lines,q,inputs):
         if op=='Z_POW':
             assert len(qs)==1 and len(tok)==3
             a=Fraction(tok[2]);v=w[qs[0]]
-            if not cond and v is not None:
+            if not cond and not depth and v is not None:
                 if v==0:counts['zero_phase']+=1;continue
                 key=hashlib.sha256(v.to_bytes((n+7)//8,'little')).digest()
                 if key in parities:
@@ -104,6 +110,7 @@ def rewrite(lines,q,inputs):
             emit(raw);continue
         # Fail closed rather than treating an unsupported gate as diagonal.
         raise ValueError('unsupported KMX operation: '+s[:200])
+    assert depth==0
     return [s for s in out if s],dict(counts),sum(v is not None for v in w)
 
 def test():

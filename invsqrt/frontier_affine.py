@@ -17,7 +17,7 @@ def fmt(a):
         v=format(Decimal(a.numerator)/Decimal(a.denominator),'f')
         assert Fraction(v)==a
         return v if '.' in v else v+'.0'
-def rewrite(lines,q,inputs):
+def rewrite(lines,q,inputs,gaussian=False):
     # All 2^22 assignments, rather than a verifier sample.
     n=1<<len(inputs);mask=(1<<n)-1;x=np.arange(n,dtype=np.uint32)
     w=[0]*q
@@ -25,16 +25,18 @@ def rewrite(lines,q,inputs):
     out=[];counts=Counter();parities={}
     label=max([int(z) for line in lines for z in re.findall(r'\bb(\d+)\b',line)]+[-1])+1
     def emit(s):out.append(s)
-    symbols={};generation=0
+    symbols={};generation=0;stack=[]
     def fresh(name):
         nonlocal generation
         generation+=1
         symbols[name]={frozenset([generation]):mask}
         return symbols[name]
-    def outcome(cond):
+    def local_outcome(cond):
         if not cond:return mask
         name=cond.split()[-1]
         return symbols[name] if name in symbols else fresh(name)
+    def outcome(cond):
+        return AND(stack[-1],local_outcome(cond)) if stack else local_outcome(cond)
     def terms(a):
         if isinstance(a,int):return {frozenset():a} if a else {}
         return a
@@ -61,7 +63,7 @@ def rewrite(lines,q,inputs):
         return canon(d)
     def update(t,v,conditional):
         old=w[t]
-        if not conditional:w[t]=v
+        if not conditional and not stack:w[t]=v
         elif old is not None and v==old:return
         else:w[t]=XOR(old,AND(XOR(old,v),outcome(conditional)))
         if not isinstance(old,int) and isinstance(w[t],int):counts['branch_recovered']+=1
@@ -82,6 +84,29 @@ def rewrite(lines,q,inputs):
             for a,k in pool.items():
                 other=z^a
                 if other in pool and pool[other]!=k:return bool(c),[k,pool[other]]
+        if gaussian:
+            # Exact Gaussian elimination on full bitplanes, with provenance
+            # masks. No projection or sampling. Constant is an extra column.
+            basis={}
+            vectors=[(mask,1<<q)]+[(u,1<<k) for u,k in pool.items()]
+            for u,tag in vectors:
+                while u:
+                    p=u.bit_length()-1
+                    if p not in basis:
+                        basis[p]=(u,tag);break
+                    a,b=basis[p];u^=a;tag^=b
+            z=v;tag=0
+            while z:
+                p=z.bit_length()-1
+                if p not in basis:return None
+                a,b=basis[p];z^=a;tag^=b
+            ks=[k for k in range(q) if tag>>k&1]
+            c=bool(tag>>q&1)
+            check=mask if c else 0
+            for k in ks:check^=w[k]
+            assert check==v and not set(ks).intersection(exclude)
+            counts['gaussian_forms']+=1
+            return c,ks
         return None
     def line_for(op,qs,cond=''):return op+' '+' '.join('q'+str(k) for k in qs)+cond
     for raw in lines:
@@ -94,6 +119,15 @@ def rewrite(lines,q,inputs):
             j=tok.index('if');assert len(tok)==j+2 and re.fullmatch(r'b\d+',tok[j+1]),s
             cond=' if '+tok[j+1];tok=tok[:j]
         qs=[int(t[1:]) for t in tok[1:] if re.fullmatch(r'q\d+',t)]
+        if op=='PUSH_CONDITION':
+            assert cond;stack.append(outcome(cond));emit(raw);continue
+        if op=='POP_CONDITION':
+            assert stack;stack.pop();emit(raw);continue
+        if op=='BIT_INVERT':
+            names=[z for z in tok[1:] if re.fullmatch(r'b\d+',z)]
+            assert len(names)==1,s
+            name=names[0];old=symbols[name] if name in symbols else fresh(name)
+            symbols[name]=XOR(old,outcome(cond));emit(raw);continue
         if op in ('X','CX','CCX','SWAP','CSWAP'):
             assert len(qs)=={'X':1,'CX':2,'CCX':3,'SWAP':2,'CSWAP':3}[op]
             if op=='X':change(qs[0],mask,cond)
@@ -107,7 +141,7 @@ def rewrite(lines,q,inputs):
                     if c:emit(line_for('X',[t],cond))
                     for k in ks:emit(line_for('CX',[k,t],cond))
                     change(t,v,cond);counts['affine_ccx']+=1;continue
-                if not cond and isinstance(v,int) and w[t]==v and t not in inputs:
+                if not cond and not stack and isinstance(v,int) and w[t]==v and t not in inputs:
                     # Reuse INV-016/031 measurement-erasure identity. Fresh
                     # outcome is immediately corrected, for either branch.
                     emit(f'HMR q{t} b{label}');emit(f'CZ q{a} q{b} if b{label}')
@@ -155,6 +189,7 @@ def rewrite(lines,q,inputs):
             emit(raw);continue
         # Fail closed rather than treating an unsupported gate as diagonal.
         raise ValueError('unsupported KMX operation: '+s[:200])
+    assert not stack
     return [s for s in out if s],dict(counts),sum(isinstance(v,int) for v in w)
 
 def test():
@@ -175,10 +210,21 @@ def test():
     lines=['CCX q0 q1 q2','CX q0 q2','CCX q0 q1 q3']
     out,c,_=rewrite(lines,4,[0,1])
     assert c['affine_ccx']==1 and out[-2:]==['CX q0 q3','CX q2 q3'],(out,c)
+    # A branch is frozen at PUSH even if its classical bit is inverted later.
+    lines=['HMR q2 b0','PUSH_CONDITION if b0','X q3','BIT_INVERT b0','X q3',
+           'POP_CONDITION','CCX q3 q1 q4']
+    out,c,_=rewrite(lines,5,[0,1])
+    assert c.get('branch_recovered')==1 and c.get('zero_product_ccx')==1,(out,c)
+    # Construct p=a*b as XOR of three live wires; no one/two-wire form.
+    # q2=p^a^b, so p=q2^a^b.
+    lines=['CCX q0 q1 q2','CX q0 q2','CX q1 q2','CCX q0 q1 q3']
+    out,c,_=rewrite(lines,4,[0,1],True)
+    assert c.get('gaussian_forms')==1 and c.get('affine_ccx')==1,(out,c)
+    assert all(s.startswith('CX ') for s in out[-3:]),out
     return c
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('baseline');p.add_argument('out');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('baseline');p.add_argument('out');p.add_argument('--gaussian',action='store_true');a=p.parse_args()
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     baseline=km.Circuit.from_file(a.baseline,format='kmb')
     baseline.to_file(str(out/'baseline.kmx'),format='kmx')
@@ -186,7 +232,7 @@ def main():
     inputs=[int(m.group(1)) for s in lines if (m:=re.fullmatch(r'APPEND_TO_REGISTER q(\d+) r0',s.strip()))]
     assert len(inputs)==22 and len(set(inputs))==22
     print(json.dumps(dict(instruction_census=dict(Counter(s.split()[0] for s in lines if s.strip() and not s.lstrip().startswith('#'))))),flush=True)
-    new,counts,known=rewrite(lines,baseline.num_qubits,inputs)
+    new,counts,known=rewrite(lines,baseline.num_qubits,inputs,a.gaussian)
     (out/'invsqrt.kmx').write_text('\n'.join(new)+'\n')
     c=km.Circuit.from_file(str(out/'invsqrt.kmx'),format='kmx')
     c.to_file(str(out/'invsqrt.kmb'),format='kmb')

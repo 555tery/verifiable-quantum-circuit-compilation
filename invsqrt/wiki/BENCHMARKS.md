@@ -213,3 +213,7 @@ Full official PASS; score 503101.907306666, Q=92, CCX=5236, R=33, T=1, 200540928
 ## INV-061 receipt
 
 Full official PASS; score 443332.9173820284, Q=82, CCX=5174, R=33, T=1, 200540928 shots. Worst error ratio 0.8698962893907762 at x=928571; epsilon 5.201783152506368e-13. [Run 48868620760](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48868620760), job 150278693496, tested commit 1ec712ff2fd3aabc45128b52c59c522e3822ae95, canonical KMB SHA-256 3709a6392839ad769d370619b8be493ea79e3c14c4456350e3de868c71081c45. No incumbent improvement; pause this architecture in favor of attributed frontier reproduction.
+
+## External v155 independent reproduction (not own improvement)
+
+Full official PASS 62993.53111006195, Q39, mean CCX1376.3750132092737, max1490, R33, T1, epsilon 2.0078976789777427e-13, worst ratio .9996661710609854 x89, 200540928 shots. [Run 48871521285](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48871521285), job 150291696325, tested commit 4800e2bbda97ee884ada8157c28cc471bad145c4, KMB SHA-256 b4ba2126a1ac435af2ab4e8e8394eb79bdf9dfae1ccb2aad06e5fad177e47608, pinned source SHA-256 5d34399e677402091cd18505637c88711dcce9a64ad66e594f1dd1e8651ef405. Attribution Syed Asad Ali / ThemBones / Quantum 2026; separate from own record INV-031. Ozertuu reference 60127.786384860774 still unavailable as pinned artifact.

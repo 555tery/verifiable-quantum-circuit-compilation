@@ -4,7 +4,6 @@ on:
     branches: [task-1-invsqrt]
     paths:
       - 'invsqrt/frontier_fetch.py'
-      - 'invsqrt/frontier_rewrite.py'
       - '.github/workflows/invsqrt-frontier-reproduce.yml'
   workflow_dispatch:
 permissions:
