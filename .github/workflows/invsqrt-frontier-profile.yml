@@ -1,0 +1,71 @@
+name: Invsqrt INV-077 active source profiling
+on:
+  push:
+    branches: [task-1-invsqrt]
+    paths:
+      - 'invsqrt/source_profile/sitecustomize.py'
+      - '.github/workflows/invsqrt-frontier-profile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [v155]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch and hash-pin public input
+        run: python invsqrt/frontier_fetch.py ${{ matrix.lane }}
+      - name: Rebuild Apache source in isolated container
+        if: matrix.lane == 'v155'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p frontier-input/build
+          # Install dependency before mounting source; execute upstream with
+          # no network, no repository checkout, no credentials, no capabilities.
+          docker build -t isr-python:local - <<'DOCKER'
+          FROM python:3.13
+          RUN python -m pip install numpy==2.5.5 scipy
+          DOCKER
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" -e HOME=/tmp -e VERIFY=0 -e S5LEND=1 -e INV_PROFILE=1 -e PYTHONPATH=/hook \
+            -v "$PWD/invsqrt/source_profile:/hook:ro" \
+            -v "$PWD/frontier-input/source:/source" -v "$PWD/frontier-input/build:/out" \
+            -w /source/isr_source isr-python:local python -B build.py /out
+          echo 'b4ba2126a1ac435af2ab4e8e8394eb79bdf9dfae1ccb2aad06e5fad177e47608  frontier-input/build/invsqrt.kmb' | sha256sum --check
+          python - <<'PY'
+          import pstats, pathlib, json
+          rows=[]
+          for p in pathlib.Path('frontier-input/build/profiles').glob('*.prof'):
+              st=pstats.Stats(str(p)); funcs=[]
+              for (f,l,n),(cc,nc,tt,ct,callers) in st.stats.items():
+                  if '/source/' in f or '/qcc/' in f or '/Quantum/' in f:
+                      funcs.append(dict(file=f,line=l,name=n,calls=nc,total=tt,cumulative=ct))
+              funcs.sort(key=lambda x:-x['cumulative'])
+              rows.append(dict(profile=p.name,functions=funcs[:100]))
+          assert rows,'no profiles produced'
+          pathlib.Path('frontier-input/build/profile-summary.json').write_text(json.dumps(rows,indent=2))
+          for r in rows: print(json.dumps(dict(profile=r['profile'],top=r['functions'][:12])),flush=True)
+          PY
+          cp frontier-input/build/invsqrt.kmb frontier-input/
+          cp frontier-input/build/isr_build_log.json frontier-input/
+          cp -r frontier-input/build/LICENSES frontier-input/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-profile-${{ matrix.lane }}
+          path: |
+            frontier-input/acquisition.json
+            frontier-input/invsqrt.kmb
+            frontier-input/isr_build_log.json
+            frontier-input/LICENSES/
+            frontier-input/build/profile-summary.json
+            frontier-input/build/profiles/
+          retention-days: 7
