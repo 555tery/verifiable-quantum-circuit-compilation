@@ -56,9 +56,11 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-026 | [Signed joint dyadic filtration and exact interval feasibility](wiki/results/INV-026.md) | Exact restricted feasibility theorem; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-027 | [Row-local compensation and common dyadic lattice](wiki/results/INV-027.md) | Exact restricted feasibility and divisibility theorems; official evaluation pending |
+| INV-027 | [Row-local compensation and common dyadic lattice](wiki/results/INV-027.md) | Exact restricted feasibility and divisibility theorems; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-028 | [Joint coefficient lattice synthesis](wiki/results/INV-028.md) | Exact restricted intercept feasibility and linear obstruction; official evaluation pending |
+| INV-028 | [Joint coefficient lattice synthesis](wiki/results/INV-028.md) | Exact restricted intercept feasibility and linear obstruction; [Full official PASS](wiki/BENCHMARKS.md) |
+
+| INV-029 | [Adaptive affine approximation and joint lookup](wiki/results/INV-029.md) | Exact local feasibility; square-free architecture; official evaluation pending |
 
 ## Reference and validation
 
