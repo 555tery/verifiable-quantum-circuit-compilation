@@ -61,3 +61,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-048: stream coefficient digits
 
 [Streamed digits and cyclic phase](results/INV-048.md) replace a full C register by short chunks and generalize INV-036 to the current fine-grid phase words; test actual resources with deferred measurement correction. The new primitives may trade lookups for lower Q; compare against whole-word and padded controls.
+
+## INV-049: exact partial evaluation
+
+[Extended-address partial evaluation](results/INV-049.md) trades high residual bits for pre-evaluated intercepts and optional slope constants, reducing multiplication widths without changing the certified phase. Compare against g=0 cyclic-phase control; do not claim a gain if expanded QROM outweighs arithmetic savings.

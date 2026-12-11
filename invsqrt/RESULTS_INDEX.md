@@ -100,6 +100,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-048 | [Streamed coefficient digits and cyclic scale phase](wiki/results/INV-048.md) | Exact digit decomposition and phase-width theorem; finite experiments; official evaluation pending |
 
+| INV-049 | [Exact partial evaluation on an extended address](wiki/results/INV-049.md) | Structural partial-evaluation identity; exhaustive small tests; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
