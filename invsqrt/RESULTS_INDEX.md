@@ -18,6 +18,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 | INV-007b | [Adaptive Chebyshev partition](wiki/results/INV-007b.md) | Certified classical datapath |
 | INV-007c | [Triangular bitwise polynomial translation](wiki/results/INV-007c.md) | Exact recurrence and certified classical datapath |
 
+| INV-008 | [Heterogeneous translation and split constant phase](wiki/results/INV-008.md) | Certified classical datapath and exact phase factorization |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
