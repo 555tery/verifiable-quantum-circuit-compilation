@@ -15,7 +15,7 @@ Use original verifier JSON for measured scores and distinguish single-shot, full
 | Our best full official PASS (INV-022) | 383847.78491802793 | [Run 48815715890](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48815715890) |
 | Best identified public external measurement (ozertuu lineage, Q=36) | 60127.786384860774 | [December 10 external receipt](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-12-10-exp163-hybrid-chemistry.json), rechecked December 11; not independently reproduced or proved global record |
 
-INV-022 improves the preceding confirmed best INV-021 by 7.1072%. It remains 6.3839 times the identified external cost; a further 84.3355% reduction would tie that reference. INV-023 is pending. See [comparison policy](CONTRIBUTING.md).
+INV-022 improves the preceding confirmed best INV-021 by 7.1072%. It remains 6.3839 times the identified external cost; a further 84.3355% reduction would tie that reference. INV-023 reproduced the same canonical KMB; INV-024 failed the strict-improvement gate. INV-025 is pending. See [comparison policy](CONTRIBUTING.md).
 
 ## Full official receipts (2026-12-11)
 
@@ -78,3 +78,9 @@ Full official PASS; score 413216.01604519127, Q=69, mean Toffoli-like 2723, gene
 ## INV-022 receipt
 
 Full official PASS; score 383847.78491802793, Q=69, mean Toffoli-like 2646, general rotations 396, base T=1, 200540928 shots. Worst error/tolerance 0.7776336669921875 at x=1; rotation epsilon 1.0268425782117129e-13. Selected INV-021 before-erasure affine-span optimization; 28 single-wire, 88 affine-span and 316 zero-product rewrites before subsequent passes; 445 to 399 total phase instructions, including Clifford and T. [Run 48815715890](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48815715890), job 150090733498, tested commit 29f0c2b805c84131f538150b9a5c139a1cb758f5; canonical KMB SHA-256 7773dbbae1533922d0daf30fdf1407ca43f0d7da4ee969530bace0fd96c5e7c6.
+
+## INV-023 and INV-024 receipts
+
+INV-023: full PASS, 200540928 shots, score 383847.78491802793, Q=69, CCX=2646, R=396, T=1. Selected INV-022_centered, identical canonical KMB SHA-256 7773dbbae1533922d0daf30fdf1407ca43f0d7da4ee969530bace0fd96c5e7c6. No gain from new packing/compaction variants. [Run 48817519766](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48817519766), job 150097122969, tested commit f587f3d0866886eefc2487b8e7b146c36adec2a3.
+
+INV-024: generator failure at strict improvement assertion, after exact phase comparison. Q=69, CCX=2646, R=396, T=1, proxy 391883.2889560868 equal to parent. No new KMX or official verifier verdict. [Run 48819109031](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48819109031), job 150102778746, tested commit d9fe0a417f52bee78ba9bb207347604f348a0122. No confirmed improvement.

@@ -48,9 +48,11 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-022 | [Affine-span quotient and global phase collection](wiki/results/INV-022.md) | Exact algebraic rewrite; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-023 | [Orthogonal idempotents and live-register quotient](wiki/results/INV-023.md) | Exact algebraic identities and restricted synthesis; official evaluation pending |
+| INV-023 | [Orthogonal idempotents and live-register quotient](wiki/results/INV-023.md) | Exact algebraic identities; [Full PASS, unchanged INV-022](wiki/BENCHMARKS.md) |
 
-| INV-024 | [Dynamic affine-basis register synthesis](wiki/results/INV-024.md) | Exact algebraic rank transitions; official evaluation pending |
+| INV-024 | [Dynamic affine-basis register synthesis](wiki/results/INV-024.md) | Exact rank transitions; generator found no strict gain; [negative receipt](wiki/BENCHMARKS.md) |
+
+| INV-025 | [Measurement-based rank contractions](wiki/results/INV-025.md) | Exact algebraic rewrite; official evaluation pending |
 
 ## Reference and validation
 
