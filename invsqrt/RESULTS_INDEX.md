@@ -148,7 +148,9 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-072 | [Common-factor fusion](wiki/results/INV-072.md) | Both full official PASS; unchanged circuit |
 
-| INV-073 | [Rank-one quadratic ANF resynthesis](wiki/results/INV-073.md) | Exact affine conjugation to one Toffoli; evaluation in progress |
+| INV-073 | [Rank-one quadratic ANF resynthesis](wiki/results/INV-073.md) | Exact affine conjugation to one Toffoli; both full PASS unchanged |
+
+| INV-074 | [Cubic phase resynthesis](wiki/results/INV-074.md) | Exact sign polynomial decomposition; evaluation pending |
 
 ## Reference and validation
 
