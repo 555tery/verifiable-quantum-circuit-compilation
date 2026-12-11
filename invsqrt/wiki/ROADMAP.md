@@ -89,3 +89,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-055: midpoint-folded triangular square
 
 [Folded square](results/INV-055.md) applies INV-021 folding to independent fine-grid square phases, cutting square and quadratic product widths without extra non-Clifford gates for folding. Full-grid refit and official circuit comparison remain separate.
+
+## INV-056: lattice-constrained slope precision
+
+[Common zero digits](results/INV-056.md) force the low one or two radix-four digits to vanish on every address by exact joint intercept/slope refitting. Compare p3 and p4, including unrestricted controls. Smaller coefficient width is certified numerically; official full score remains decisive.

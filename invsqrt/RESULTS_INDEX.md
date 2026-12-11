@@ -114,6 +114,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-055 | [Midpoint-folded triangular square](wiki/results/INV-055.md) | Reuse INV-021 folding in independent square architecture; eight exact full-domain fits; official evaluation pending |
 
+| INV-056 | [Lattice-constrained folded slope](wiki/results/INV-056.md) | Common zero digit theorem; ten exact full-domain fits; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
