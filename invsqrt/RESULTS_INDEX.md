@@ -22,6 +22,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-009 | [Interval-centered Walsh phase synthesis](wiki/results/INV-009.md) | KMX generator; official evaluation pending |
 
+| INV-010 | [Borrowed-bit prefix synthesis and qubit/Toffoli tradeoff](wiki/results/INV-010.md) | Exact reversible synthesis; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
