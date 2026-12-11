@@ -16,3 +16,19 @@ Use original verifier JSON for measured scores and distinguish single-shot, full
 | INV-010 low-qubit Walsh | 2909038.5343747167 | 24 | 2688 | 13721 | 200540928 | [48799754292](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48799754292) |
 
 INV-010 tested commit 13926e2a5bf75aa51339269346699110cf69d571; job 150034308787; official PASS, worst error/tolerance 0.9792101318492265 at x=14336; canonical KMB SHA-256 e6afc80f2d43654130cc68d2a686a861bd13165f0b6d4bf8926ffad403547c9b. Rotation epsilon 1.8857860187793563e-16. No leaderboard submission asserted. Other ongoing runs are not assigned full-protocol scores here.
+
+## Additional completed 64-shot receipts
+
+| Candidate | Score | Q | Mean Toffoli-like | General rotations | Shots | Run |
+|---|---:|---:|---:|---:|---:|---|
+| INV-009 | 3591838.1679683956 | 30 | 1206 | 13721 | 200540928 | [48799194595](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48799194595) |
+| INV-011 | 2836056.712963741 | 24 | 3276 | 13334 | 200540928 | [48800641559](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48800641559) |
+| INV-012 | 2722648.847706178 | 24 | 3276 | 12798 | 200540928 | [48802902891](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48802902891) |
+| INV-014 | 1709670.004736603 | 89 | 9852 | 1249 | 200540928 | [48805888982](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48805888982) |
+
+- INV-009: PASS; tested commit 363796530df652300806fcc567d903d074a3939b; job 150032336725; canonical KMB SHA-256 9e21d30bfe25b0af62dfe8f818f59ce9537c3851376ef31aa2db01bb90cabe0f.
+- INV-011: PASS; tested commit 426a2fd3c29c6a7f7da7c4ea5ed73d34fa4e865b; job 150037411613; canonical KMB SHA-256 c524679cd1fda1e775a3da20bb460b6a697d97b98ed78680c5ebd33ce116bbc8.
+- INV-012: PASS; tested commit 4ecaee31f24e85f0b9c3ad382956e98351c7cc90; job 150045435712; canonical KMB SHA-256 7d15d8d6b938ab3458a824183e2a21b5e9673730529ec3718d4d5796785fd86c.
+- INV-014: PASS; tested commit a4c7ba81bf9d88bebc32e70832da2717dec86293; job 150055984254; canonical KMB SHA-256 a969c929b5db15cb2fc1e261e8ae037189224c27dd3c0f5d4de10c01f7c62262.
+
+INV-014 has mean base T count 1; worst error/tolerance 0.625 at x=1; rotation epsilon 5.490335065304092e-14. No actual leaderboard submission asserted.

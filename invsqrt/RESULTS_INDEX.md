@@ -20,17 +20,17 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-008 | [Heterogeneous translation and split constant phase](wiki/results/INV-008.md) | Certified classical datapath and exact phase factorization |
 
-| INV-009 | [Interval-centered Walsh phase synthesis](wiki/results/INV-009.md) | KMX generator; official evaluation pending |
+| INV-009 | [Interval-centered Walsh phase synthesis](wiki/results/INV-009.md) | KMX generator; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-010 | [Borrowed-bit prefix synthesis and qubit/Toffoli tradeoff](wiki/results/INV-010.md) | Exact reversible synthesis; official evaluation pending |
+| INV-010 | [Borrowed-bit prefix synthesis and qubit/Toffoli tradeoff](wiki/results/INV-010.md) | Exact reversible synthesis; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-011 | [Joint dyadic partition and global parity synthesis](wiki/results/INV-011.md) | Exact structural identities; official evaluation pending |
+| INV-011 | [Joint dyadic partition and global parity synthesis](wiki/results/INV-011.md) | Exact structural identities; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-012 | [Parity-anchor elimination and absolute slack optimization](wiki/results/INV-012.md) | Exact interval certificate; official evaluation pending |
+| INV-012 | [Parity-anchor elimination and absolute slack optimization](wiki/results/INV-012.md) | Exact interval certificate; [Full official PASS](wiki/BENCHMARKS.md) |
 
 | INV-013 | [Hybrid XOR/AND parity synthesis](wiki/results/INV-013.md) | Exact phase identities and KMX compiler; official evaluation pending |
 
-| INV-014 | [Normalized quadratic arithmetic phase architecture](wiki/results/INV-014.md) | Analytical certificate; arithmetic KMX generator; official evaluation pending |
+| INV-014 | [Normalized quadratic arithmetic phase architecture](wiki/results/INV-014.md) | Analytical certificate; arithmetic KMX generator; [Full official PASS](wiki/BENCHMARKS.md) |
 
 | INV-015 | [Full operational algebra and certified measurement erasure](wiki/results/INV-015.md) | Exact operational model and universally corrected synthesis; official evaluation pending |
 
