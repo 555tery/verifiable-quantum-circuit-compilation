@@ -69,3 +69,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-050: signed digit high product
 
 [Signed radix-four product](results/INV-050.md) reduces binary addition rows of the unfiltered high slope product via table-addressed digit flags, controlled shifts and sign complement. Positive-cut windows are deliberately left unchanged. Compare matched binary resource proxies and official full score, including extra controls/lookup cost.
+
+## INV-051: signed truncated inner product
+
+[Signed inner windows](results/INV-051.md) derive the exact local carry defect and absorb the signed truncation error via a newly certified intercept fit. Stream table-addressed signed digit groups; compare official score against incumbent and external reference. Exact correction identity is proved and tested but not emitted in this approximate candidate.
