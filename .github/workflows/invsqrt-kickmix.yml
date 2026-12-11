@@ -1,9 +1,13 @@
 name: Invsqrt Kickmix evaluation
 on:
   push:
-    branches: [main]
+    branches: [main, task-1-invsqrt]
     paths:
-      - 'invsqrt/**'
+      - 'invsqrt/prefix_circuit.py'
+      - 'invsqrt/walsh_frontier.py'
+      - 'invsqrt/affine_frontier.py'
+      - 'invsqrt/degree_frontier.py'
+      - 'invsqrt/kickmix_smoke.py'
       - '.github/workflows/invsqrt-kickmix.yml'
   workflow_dispatch:
 permissions:
