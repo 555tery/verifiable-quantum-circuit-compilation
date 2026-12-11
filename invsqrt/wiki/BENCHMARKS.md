@@ -149,3 +149,7 @@ Full official PASS; score 472913.0355712073, Q=89, CCX=5010, R=43, T=1, 20054092
 ## INV-045 receipt
 
 Full official PASS; score 373239.4284004823, Q=76, CCX=4458, R=65, T=1, 200540928 shots. Worst error ratio 0.7346986207808262 at x=1060639; epsilon 7.421169165732438e-13. [Run 48848806541](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48848806541), job 150208358142, tested commit 008e87ac615f4479d07980d105e9414b48db0e4d, canonical KMB SHA-256 fffa1dd7ffa30c4ae17210055cc6aaa28de6eaad22b08174b867f71e6339659e. Selected k6,p5,d1=2,d2=3,t15 direct/fused; 2184 local CCX erasures. No incumbent improvement.
+
+## INV-046 receipt
+
+Full official PASS; score 371825.66126612754, Q=83, CCX=4173, R=43, T=1, 200540928 shots. Worst error ratio 0.8717648495830754 at x=788464; epsilon 3.3009892215472246e-13. [Run 48849588789](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48849588789), job 150211133082, tested commit 98a93c02b204b52daccbbd2ba56bb170c9c56ca6, canonical KMB SHA-256 6dabe6c076140e065d1671df2c0c56e5d7545d8447be1a2625a4103c4449e757. Selected split k7,p4,d1=1,d2=2, hybrid, low load split3, shared correction split4, 74 deferred outcome bits, 1800 additional CCX erasures. Best post-reset full PASS, not incumbent improvement.
