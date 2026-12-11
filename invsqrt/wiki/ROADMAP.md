@@ -93,3 +93,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-056: lattice-constrained slope precision
 
 [Common zero digits](results/INV-056.md) force the low one or two radix-four digits to vanish on every address by exact joint intercept/slope refitting. Compare p3 and p4, including unrestricted controls. Smaller coefficient width is certified numerically; official full score remains decisive.
+
+## INV-057: joint lattice refit
+
+[Joint slope/curvature lattice](results/INV-057.md) removes common low digits of both coefficient words, jointly refits folded slope and intercept, and reuses the full folded-square circuit. Seven exact full-domain fits, one negative configuration. Compare official cost with INV-056 and incumbent, including narrower coefficient loads and changed phase slack.

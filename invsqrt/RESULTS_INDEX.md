@@ -116,6 +116,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-056 | [Lattice-constrained folded slope](wiki/results/INV-056.md) | Common zero digit theorem; ten exact full-domain fits; official evaluation pending |
 
+| INV-057 | [Joint slope and curvature lattice](wiki/results/INV-057.md) | Exact common-zero shift; seven full-domain fits; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
