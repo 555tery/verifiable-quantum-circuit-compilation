@@ -1,0 +1,21 @@
+name: Invsqrt INV-078 signed carry arithmetic macro
+on:
+  push:
+    branches: [task-1-invsqrt]
+    paths: ['invsqrt/frontier_carry_signed.py','.github/workflows/invsqrt-frontier-carry-signed.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python invsqrt/frontier_carry_signed.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carry-signed
+          path: carry-signed.json
