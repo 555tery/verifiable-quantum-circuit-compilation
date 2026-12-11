@@ -1,0 +1,200 @@
+"""INV-063: affine reachable-state rewriting with symbolic branch recovery.
+Exact Boolean polynomial in measurement symbols, coefficients are full input
+bitplanes. Bounded complexity, fail closed for unsupported operations.
+"""
+import argparse, hashlib, json, re
+from collections import Counter
+from decimal import Decimal,localcontext
+from fractions import Fraction
+from pathlib import Path
+import numpy as np
+import kickmix as km
+
+def pack(v):return int.from_bytes(np.packbits(v,bitorder='little').tobytes(),'little')
+def fmt(a):
+    with localcontext() as ctx:
+        ctx.prec=200
+        v=format(Decimal(a.numerator)/Decimal(a.denominator),'f')
+        assert Fraction(v)==a
+        return v if '.' in v else v+'.0'
+def rewrite(lines,q,inputs):
+    # All 2^22 assignments, rather than a verifier sample.
+    n=1<<len(inputs);mask=(1<<n)-1;x=np.arange(n,dtype=np.uint32)
+    w=[0]*q
+    for j,k in enumerate(inputs):w[k]=pack((x>>j)&1)
+    out=[];counts=Counter();parities={}
+    label=max([int(z) for line in lines for z in re.findall(r'\bb(\d+)\b',line)]+[-1])+1
+    def emit(s):out.append(s)
+    symbols={};generation=0
+    def fresh(name):
+        nonlocal generation
+        generation+=1
+        symbols[name]={frozenset([generation]):mask}
+        return symbols[name]
+    def outcome(cond):
+        if not cond:return mask
+        name=cond.split()[-1]
+        return symbols[name] if name in symbols else fresh(name)
+    def terms(a):
+        if isinstance(a,int):return {frozenset():a} if a else {}
+        return a
+    def canon(d):
+        d={k:v for k,v in d.items() if v}
+        if not d:return 0
+        if set(d)=={frozenset()}:return d[frozenset()]
+        if len(d)>8 or any(len(k)>2 for k in d):return None
+        return d
+    def XOR(a,b):
+        if a is None or b is None:return None
+        if isinstance(a,int) and isinstance(b,int):return a^b
+        d=terms(a).copy()
+        for k,v in terms(b).items():d[k]=d.get(k,0)^v
+        return canon(d)
+    def AND(a,b):
+        if a==0 or b==0:return 0
+        if a is None or b is None:return None
+        if isinstance(a,int) and isinstance(b,int):return a&b
+        d={}
+        for k,v in terms(a).items():
+            for l,z in terms(b).items():
+                m=k|l;d[m]=d.get(m,0)^(v&z)
+        return canon(d)
+    def update(t,v,conditional):
+        old=w[t]
+        if not conditional:w[t]=v
+        elif old is not None and v==old:return
+        else:w[t]=XOR(old,AND(XOR(old,v),outcome(conditional)))
+        if not isinstance(old,int) and isinstance(w[t],int):counts['branch_recovered']+=1
+    def change(t,v,conditional):
+        old=w[t];w[t]=XOR(old,AND(v,outcome(conditional)))
+        if not isinstance(old,int) and isinstance(w[t],int):counts['branch_recovered']+=1
+    def affine(v,exclude=()):
+        if not isinstance(v,int):return None
+        pool={}
+        for k,z in enumerate(w):
+            if k not in exclude and isinstance(z,int) and z not in (0,mask):pool.setdefault(z,k)
+        for c in (0,mask):
+            z=v^c
+            if z==0:return bool(c),[]
+            if z in pool:return bool(c),[pool[z]]
+        for c in (0,mask):
+            z=v^c
+            for a,k in pool.items():
+                other=z^a
+                if other in pool and pool[other]!=k:return bool(c),[k,pool[other]]
+        return None
+    def line_for(op,qs,cond=''):return op+' '+' '.join('q'+str(k) for k in qs)+cond
+    for raw in lines:
+        s=raw.split('#',1)[0].strip()
+        if not s:emit(raw);continue
+        tok=s.split();op=tok[0]
+        if op in ('APPEND_TO_REGISTER','REGISTER'):emit(raw);continue
+        cond=''
+        if 'if' in tok:
+            j=tok.index('if');assert len(tok)==j+2 and re.fullmatch(r'b\d+',tok[j+1]),s
+            cond=' if '+tok[j+1];tok=tok[:j]
+        qs=[int(t[1:]) for t in tok[1:] if re.fullmatch(r'q\d+',t)]
+        if op in ('X','CX','CCX','SWAP','CSWAP'):
+            assert len(qs)=={'X':1,'CX':2,'CCX':3,'SWAP':2,'CSWAP':3}[op]
+            if op=='X':change(qs[0],mask,cond)
+            elif op=='CX':change(qs[1],w[qs[0]],cond)
+            elif op=='CCX':
+                a,b,t=qs;v=AND(w[a],w[b])
+                if v==0:counts['zero_product_ccx']+=1;continue
+                form=affine(v,[t])
+                if form is not None:
+                    c,ks=form
+                    if c:emit(line_for('X',[t],cond))
+                    for k in ks:emit(line_for('CX',[k,t],cond))
+                    change(t,v,cond);counts['affine_ccx']+=1;continue
+                if not cond and isinstance(v,int) and w[t]==v and t not in inputs:
+                    # Reuse INV-016/031 measurement-erasure identity. Fresh
+                    # outcome is immediately corrected, for either branch.
+                    emit(f'HMR q{t} b{label}');emit(f'CZ q{a} q{b} if b{label}')
+                    label+=1;w[t]=0;counts['exact_measurement_erasure']+=1;continue
+                change(t,v,cond)
+            elif op=='SWAP':
+                a,b=qs;u,v=w[a],w[b];update(a,v,cond);update(b,u,cond)
+            else:
+                k,a,b=qs;v=AND(w[k],XOR(w[a],w[b]))
+                if v==0:counts['zero_cswap']+=1;continue
+                change(a,v,cond);change(b,v,cond)
+            emit(raw);continue
+        if op in ('HMR','R'):
+            assert len(qs)==1
+            update(qs[0],0,cond)
+            for name in tok[1:]:
+                if re.fullmatch(r'b\d+',name):fresh(name)
+            emit(raw);continue
+        if op=='Z_POW':
+            assert len(qs)==1 and len(tok)==3
+            a=Fraction(tok[2]);v=w[qs[0]]
+            if not cond and isinstance(v,int):
+                if v==0:counts['zero_phase']+=1;continue
+                key=hashlib.sha256(v.to_bytes((n+7)//8,'little')).digest()
+                if key in parities:
+                    j,oldv,angle,k=parities[key];assert oldv==v
+                    angle=(angle+a)%2
+                    out[j]=f'Z_POW q{k} {fmt(angle)}' if angle else ''
+                    parities[key]=(j,v,angle,k);counts['equal_parity_phase_merge']+=1;continue
+                parities[key]=(len(out),v,a,qs[0])
+            emit(raw);continue
+        if op in ('Z','S','S_DAG','T','T_DAG','CZ','CCZ'):
+            if op=='CCZ' and len(qs)==3:
+                a,b,t=qs;v=AND(AND(w[a],w[b]),w[t])
+                if v==0:counts['zero_ccz']+=1;continue
+                form=affine(v)
+                # Constant-one phase would be a global phase; do not discard it.
+                if form is not None and not form[0]:
+                    for k in form[1]:emit(line_for('Z',[k],cond))
+                    counts['affine_ccz']+=1;continue
+                pairs=[(a,b),(a,t),(b,t)]
+                pair=next((p for p in pairs if v is not None and AND(w[p[0]],w[p[1]])==v),None)
+                if pair:
+                    emit(line_for('CZ',pair,cond));counts['implied_control_ccz']+=1;continue
+            emit(raw);continue
+        # Fail closed rather than treating an unsupported gate as diagonal.
+        raise ValueError('unsupported KMX operation: '+s[:200])
+    return [s for s in out if s],dict(counts),sum(isinstance(v,int) for v in w)
+
+def test():
+    # Two distinct branch-conditioned toggles cancel exactly, even with a
+    # deterministic CX between them. Overwriting the label creates a new symbol.
+    lines=['CCX q0 q1 q2','CX q2 q3','CCX q0 q1 q2',
+           'CCX q0 q3 q4','CCX q2 q1 q4','Z_POW q3 0.125',
+           'Z_POW q3 0.125','HMR q4 b0','X q4 if b0','X q4 if b0',
+           'CCX q4 q1 q5','X q4 if b0','HMR q2 b0','X q4 if b0',
+           'CCX q4 q1 q5']
+    out,c,_=rewrite(lines,6,[0,1])
+    assert c.get('affine_ccx',0)>=2 and c.get('zero_product_ccx',0)>=2,c
+    assert c['branch_recovered']==1,c
+    assert 'CCX q4 q1 q5' in out
+    assert 'Z_POW q3 0.25' in out
+    # Construct p=a*b as u XOR v, neither source alone equals p.
+    # q2=p, q3=a, q2 ^= q3; a XOR (p XOR a)=p.
+    lines=['CCX q0 q1 q2','CX q0 q2','CCX q0 q1 q3']
+    out,c,_=rewrite(lines,4,[0,1])
+    assert c['affine_ccx']==1 and out[-2:]==['CX q0 q3','CX q2 q3'],(out,c)
+    return c
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('baseline');p.add_argument('out');a=p.parse_args()
+    out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
+    baseline=km.Circuit.from_file(a.baseline,format='kmb')
+    baseline.to_file(str(out/'baseline.kmx'),format='kmx')
+    lines=(out/'baseline.kmx').read_text().splitlines()
+    inputs=[int(m.group(1)) for s in lines if (m:=re.fullmatch(r'APPEND_TO_REGISTER q(\d+) r0',s.strip()))]
+    assert len(inputs)==22 and len(set(inputs))==22
+    new,counts,known=rewrite(lines,baseline.num_qubits,inputs)
+    (out/'invsqrt.kmx').write_text('\n'.join(new)+'\n')
+    c=km.Circuit.from_file(str(out/'invsqrt.kmx'),format='kmx')
+    c.to_file(str(out/'invsqrt.kmb'),format='kmb')
+    def stats(c):
+        s=c.operation_statistics()
+        return dict(Q=c.num_qubits,ops=len(c),static_toffoli=s.num_toffoli_like,T=s.num_t_like,R=s.num_z_pow(min_clifford_hierarchy_level=4))
+    receipt=dict(mode='affine_branch_frontier_rewrite',unit_test=test(),rewrites=counts,
+       baseline=stats(baseline),candidate=stats(c),known_final_wires=known,
+       all_basis_inputs=1<<22,baseline_sha256=hashlib.sha256(Path(a.baseline).read_bytes()).hexdigest(),
+       candidate_sha256=hashlib.sha256((out/'invsqrt.kmb').read_bytes()).hexdigest())
+    (out/'rewrite.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt),flush=True)
+if __name__=='__main__':main()

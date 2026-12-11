@@ -121,3 +121,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-062: optimize the actual public frontier
 
 [Attributed frontier reproduction](results/INV-062.md) replaces isolated architecture tuning with a pinned source rebuild of v155 and research-only pinned artifact acquisition of ozertuu. Apply prior reachable-state/measurement-erasure/parity equivalence directly to those circuits. Separate own results, external baseline reproduction, and derived results; preserve licensing and source provenance. No contest submission without eligibility check.
+
+## INV-063: affine frontier gate synthesis
+
+[Affine frontier rewrite](results/INV-063.md) generalizes reachable CCX/CCZ replacements to two-wire affine forms and recovers knowledge after paired measurement-conditioned operations. Use pinned v155 source build from INV-062; compare official scores separately from baseline and own incumbent.

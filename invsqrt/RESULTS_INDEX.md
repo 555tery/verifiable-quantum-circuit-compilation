@@ -128,6 +128,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-062 | [Attributed frontier reproduction and reachable rewrite](wiki/results/INV-062.md) | Source-rebuild and public artifact hash pins; direct optimization; official evaluation pending |
 
+| INV-063 | [Affine frontier rewrite and symbolic branch recovery](wiki/results/INV-063.md) | Exact affine gate substitutions and bounded symbolic measurement tracking; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
