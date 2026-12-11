@@ -62,6 +62,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-029 | [Adaptive affine approximation and joint lookup](wiki/results/INV-029.md) | Exact local feasibility; square-free architecture; official evaluation pending |
 
+| INV-030 | [Block ANF rank factorization of QROM](wiki/results/INV-030.md) | Exact local rank decomposition; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
