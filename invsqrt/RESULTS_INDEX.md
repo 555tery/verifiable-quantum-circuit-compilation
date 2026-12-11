@@ -172,6 +172,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-084 | [Distant Toffoli pairs with affine residual](wiki/results/INV-084.md) | Exact reachable bitplane identities; parallel full verification pending |
 
+| INV-085 | [Symbolic multi-product affine quotient](wiki/results/INV-085.md) | Exact common-predicate multi-gate cancellation; parallel evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
