@@ -1,0 +1,61 @@
+name: Invsqrt Kickmix evaluation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'invsqrt/**'
+      - '.github/workflows/invsqrt-kickmix.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        candidate: [prefix, walsh]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official Kickmix
+        run: python -m pip install kickmix==1.0.0 numpy
+      - name: Generate candidate
+        run: |
+          mkdir -p results
+          if [ "${{ matrix.candidate }}" = prefix ]; then
+            python invsqrt/prefix_circuit.py --degrees 4 --out results/invsqrt.kmx | tee results/generator.log
+          else
+            python invsqrt/walsh_frontier.py --penalties 4 --out results/invsqrt.kmx | tee results/generator.log
+          fi
+        shell: bash
+      - name: Native simulation and resource counts
+        run: python invsqrt/kickmix_smoke.py results/invsqrt.kmx --out results/native.json
+      - name: Official verifier (requires Kaggle access)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        shell: bash
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ] && { [ -z "$KAGGLE_USERNAME" ] || [ -z "$KAGGLE_KEY" ]; }; then
+            echo 'Official verifier skipped: no Kaggle credentials configured.' | tee results/official-status.txt
+            exit 0
+          fi
+          python -m pip install kaggle
+          mkdir -p official
+          kaggle competitions download -c google-verifiable-quantum-circuit-compilation -p official
+          unzip -q official/google-verifiable-quantum-circuit-compilation.zip 'verifiers/invsqrt/*' -d official
+          verifier=$(find official -name verify_submission_invsqrt.py -print -quit)
+          test -n "$verifier"
+          sha256sum "$verifier" > results/verifier.sha256
+          python "$verifier" "$(realpath results/invsqrt.kmb)" --salt "$(python -c 'import secrets; print(secrets.token_hex(16))')" --max-workers 4 | tee results/official.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: invsqrt-${{ matrix.candidate }}
+          path: results/
+          retention-days: 7
