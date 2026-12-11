@@ -84,6 +84,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-040 | [Complete reversible modular Newton reference](wiki/results/INV-040.md) | End-to-end circuit; signed modular residual theorem; official evaluation pending |
 
+| INV-041 | [Double dyadic Newton product window](wiki/results/INV-041.md) | Structural window theorem; exact full-domain tests; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)

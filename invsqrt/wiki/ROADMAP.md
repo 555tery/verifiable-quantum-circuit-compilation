@@ -29,3 +29,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-040 implementation checkpoint
 
 [Full reversible Newton reference](results/INV-040.md) is the first measured-circuit attempt after the architecture reset. Run unchanged official verifier while developing structural improvements. Separate actual full-circuit scores from component bounds, and use stage counts to select the next bottleneck. Retain the incumbent until a better full PASS.
+
+## INV-041 parallel experiment
+
+[Two-window Newton arithmetic](results/INV-041.md) certifies 16-bit residual and 16-bit second product accumulator on the full normalized grid; actual circuit resource selection and official verification run independently of INV-040. Continue reducing the seed stage and converting logical recoding width into physical Q.
