@@ -146,6 +146,10 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-071 | [Fredkin algebra and peak rank diagnostic](wiki/results/INV-071.md) | All-basis and exact promise-domain rewrites; sampled rank lower bounds; evaluation pending |
 
+| INV-072 | [Common-factor fusion](wiki/results/INV-072.md) | Both full official PASS; unchanged circuit |
+
+| INV-073 | [Rank-one quadratic ANF resynthesis](wiki/results/INV-073.md) | Exact affine conjugation to one Toffoli; evaluation in progress |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
