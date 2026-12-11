@@ -99,7 +99,7 @@ def test_macro():
             a=(x>>(nz+ny))&1;b=(x>>(nz+ny+1))&1;d=(x>>(nz+ny+2))&1
             if dbl[0]=='const':b=dbl[1]
             if neg[0]=='const':d=neg[1]
-            want=y+a*(1+b)*(1-2*d)*z
+            want=y.astype(np.int64)+a.astype(np.int64)*(1+np.asarray(b,dtype=np.int64))*(1-2*np.asarray(d,dtype=np.int64))*z.astype(np.int64)
             assert all(wires[q]==pack((want>>i)&1) for i,q in enumerate(Y))
             assert all(wires[q]==before[q] for q in range(len(wires)) if q not in Y)
             replay(reversed(c.ops),wires,mask);assert wires==before
