@@ -120,7 +120,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-058 | [In-place nonrestoring root and division reference](wiki/results/INV-058.md) | Compact root, exact centered numerator model, gate tests; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-059 | [Recycled numerator and streamed zero-feed divider](wiki/results/INV-059.md) | Exact sign-history congruence; reusable quotient tail; official evaluation pending |
+| INV-059 | [Recycled numerator and streamed zero-feed divider](wiki/results/INV-059.md) | Exact sign-history congruence; reusable quotient tail; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-060 | [Interval numerator refit and narrow coefficient](wiki/results/INV-060.md) | Exact bias intersection; full-domain fit; official evaluation pending |
 
