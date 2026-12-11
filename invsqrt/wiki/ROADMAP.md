@@ -81,3 +81,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-053: biased signed blocks
 
 [Biased Booth blocks](results/INV-053.md) eliminate sign-specific phase extraction and full outer accumulator by folding fixed block biases into the intercept. Compare reachable-bound short words against unsplit control and full official score.
+
+## INV-054: remove variable Horner slope
+
+[Separate linear and square phases](results/INV-054.md) replaces nested slope computation by symmetric square of the residual and independent signed linear product. Eight exact full-domain fits passed locally; full circuit is screened and verified independently. No claim that logical width translates directly to physical Q.
