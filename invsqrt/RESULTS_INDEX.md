@@ -104,7 +104,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-050 | [Table-addressed signed radix-four product](wiki/results/INV-050.md) | Exact signed digit theorem; exhaustive macro experiments; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-051 | [Signed inner window and exact truncation defect](wiki/results/INV-051.md) | Structural defect identity; exact full-domain refit; official evaluation pending |
+| INV-051 | [Signed inner window and exact truncation defect](wiki/results/INV-051.md) | Structural defect identity; exact full-domain refit; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-052 | [Local modified Booth outer window](wiki/results/INV-052.md) | Structural local digit and one-sided defect; exact full-domain refit; official evaluation pending |
 
