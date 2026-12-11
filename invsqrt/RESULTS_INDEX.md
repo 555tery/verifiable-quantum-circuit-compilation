@@ -20,6 +20,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-008 | [Heterogeneous translation and split constant phase](wiki/results/INV-008.md) | Certified classical datapath and exact phase factorization |
 
+| INV-009 | [Interval-centered Walsh phase synthesis](wiki/results/INV-009.md) | KMX generator; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
