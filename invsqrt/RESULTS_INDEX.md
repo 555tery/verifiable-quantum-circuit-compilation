@@ -106,6 +106,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-051 | [Signed inner window and exact truncation defect](wiki/results/INV-051.md) | Structural defect identity; exact full-domain refit; official evaluation pending |
 
+| INV-052 | [Local modified Booth outer window](wiki/results/INV-052.md) | Structural local digit and one-sided defect; exact full-domain refit; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)

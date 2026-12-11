@@ -73,3 +73,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-051: signed truncated inner product
 
 [Signed inner windows](results/INV-051.md) derive the exact local carry defect and absorb the signed truncation error via a newly certified intercept fit. Stream table-addressed signed digit groups; compare official score against incumbent and external reference. Exact correction identity is proved and tested but not emitted in this approximate candidate.
+
+## INV-052: local variable Booth digits
+
+[Local modified Booth window](results/INV-052.md) gives a one-sided defect <=h and eliminates the need for a separate variable signed-digit register. Full-domain exact refit accepted four configurations. Evaluate combined signed high slope, original inner product and dynamic outer digits; report full score, including shift overhead.
