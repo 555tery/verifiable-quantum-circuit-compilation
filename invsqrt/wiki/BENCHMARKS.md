@@ -40,3 +40,7 @@ Full official PASS; score 2722648.847706178, Q=24, mean Toffoli-like 3276, gener
 ## INV-015 receipt
 
 Full official PASS; score 1300359.0047366032, Q=89, mean Toffoli-like 5253, general rotations 1249, base T=1, 200540928 shots. Removed 4599 Toffoli versus INV-014, exact score reduction 409311, unchanged rotation epsilon 5.490335065304092e-14 and worst ratio 0.625. [Run 48809145042](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48809145042), job 150067534365, tested commit 5e72250aa658f63785630630f64d9b0ad399826b; canonical KMB SHA-256 b767527c6aeb0dee02314dd15aa31590277dc8b68534ca132c06503e08fe0d90.
+
+## INV-016 receipt
+
+Full official PASS; score 1214919.0047366032, Q=89, mean Toffoli-like 4293, general rotations 1249, base T=1, 200540928 shots. Removed 960 Toffoli versus INV-015, exact score reduction 85440, unchanged rotation epsilon 5.490335065304092e-14 and worst ratio 0.625. [Run 48809950776](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48809950776), job 150070349996, tested commit 5d83ab6721f193264f9317e08893dd5e2d44f495; canonical KMB SHA-256 8a7253862d001db7dd0f55e84df533a470744062f571277de2980f338dc7ce5e.

@@ -34,7 +34,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-015 | [Full operational algebra and certified measurement erasure](wiki/results/INV-015.md) | Exact operational model and universally corrected synthesis; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-016 | [Split-address quadratic span and measurement QROM erasure](wiki/results/INV-016.md) | Exact algebraic rewrite; official evaluation pending |
+| INV-016 | [Split-address quadratic span and measurement QROM erasure](wiki/results/INV-016.md) | Exact algebraic rewrite; [Full official PASS](wiki/BENCHMARKS.md) |
 
 | INV-017 | [Boolean basis change and complementary prefixes](wiki/results/INV-017.md) | Exact algebraic rewrite and workspace reuse; official evaluation pending |
 
