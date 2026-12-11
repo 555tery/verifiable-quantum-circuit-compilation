@@ -84,7 +84,10 @@ class Circuit:
             for i in range(W):out.write(f'APPEND_TO_REGISTER q{i} r0\n')
             out.write('REGISTER r0 "x"\n')
             for op,*v in self.ops:
-                if op=='Z_POW':out.write(f'Z_POW q{v[0]} {Decimal(2*v[1])/Decimal(U)}\n')
+                if op=='Z_POW':
+                    angle=format(Decimal(2*v[1])/Decimal(U),'f')
+                    if '.' not in angle: angle+='.0'
+                    out.write(f'Z_POW q{v[0]} {angle}\n')
                 else:out.write(op+' '+' '.join(f'q{i}' for i in v)+'\n')
 def build(d):
     circ=Circuit(); n=0
