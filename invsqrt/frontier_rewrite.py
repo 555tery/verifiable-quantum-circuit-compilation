@@ -56,6 +56,14 @@ def rewrite(lines,q,inputs):
                 if v is not None and (v==w[a] or v==w[b]):
                     k=a if v==w[a] else b;emit(line_for('CX',[k,t],cond))
                     change(t,v,cond);counts['implied_control_ccx']+=1;continue
+                if v is not None:
+                    # Reachable-state affine substitution: product is an
+                    # existing wire or its complement, excluding target.
+                    k=next((k for k,u in enumerate(w) if k!=t and u is not None and (u==v or u==(mask^v))),None)
+                    if k is not None:
+                        if w[k]!=v:emit(line_for('X',[t],cond))
+                        emit(line_for('CX',[k,t],cond))
+                        change(t,v,cond);counts['affine_product_ccx']+=1;continue
                 if not cond and v is not None and w[t]==v and t not in inputs:
                     # Reuse INV-016/031 measurement-erasure identity. Fresh
                     # outcome is immediately corrected, for either branch.
@@ -104,7 +112,7 @@ def test():
            'CCX q0 q3 q4','CCX q2 q1 q4','Z_POW q3 0.125',
            'Z_POW q3 0.125','HMR q4 b0','X q4 if b0','CCX q4 q1 q5']
     out,c,_=rewrite(lines,6,[0,1])
-    assert c=={'exact_measurement_erasure':1,'implied_control_ccx':1,'zero_product_ccx':1,'equal_parity_phase_merge':1},c
+    assert c=={'affine_product_ccx':1,'implied_control_ccx':1,'zero_product_ccx':1,'equal_parity_phase_merge':1},c
     assert 'CCX q4 q1 q5' in out
     assert 'Z_POW q3 0.25' in out
     return c
