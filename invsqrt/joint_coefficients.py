@@ -21,8 +21,9 @@ def domain():
     rr=r[1:N+1][order];ur,starts=np.unique(rr,return_index=True)
     assert np.array_equal(ur,ROWS0)
     ends=np.r_[starts[1:],N]
-    return {int(i):(z[1:N+1][order][a:b],y[1:N+1][order][a:b],
-                    ss[order][a:b],lo[order][a:b],hi[order][a:b])
+    # Sort each vector once; slices share these five backing arrays.
+    columns=(z[1:N+1][order],y[1:N+1][order],ss[order],lo[order],hi[order])
+    return {int(i):tuple(col[a:b] for col in columns)
             for i,a,b in zip(ur,starts,ends)}
 
 def product_keep(c,z,s,h):
