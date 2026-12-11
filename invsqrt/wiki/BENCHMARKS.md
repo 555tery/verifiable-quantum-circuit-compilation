@@ -137,3 +137,7 @@ Full official PASS; score 1424529.944211655, Q=149, CCX=9340, R=32, T=1, 2005409
 ## INV-042 receipt
 
 Full official PASS; score 487439.33170280367, Q=99, CCX=4620, R=43, T=1, 200540928 shots. Worst error ratio 0.8875911666344048 at x=1053030; epsilon 4.770254935303178e-13. [Run 48845542485](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48845542485), job 150196787737, tested commit 7fd81c4ab2c16f9c2b5a105a3cffe0dd8f3ee83d, canonical KMB SHA-256 c0e818309c93c715cc288442737e7a68b2e83252a4bf4e5455dbd0fa25c26a66. Selected split k=6,p=6,d1=2,d2=3, 3598 CCX eliminated by replay. No incumbent improvement.
+
+## INV-043 receipt
+
+Full official PASS; score 489111.0355712073, Q=89, CCX=5192, R=43, T=1, 200540928 shots. Worst error ratio 0.8875911666344048 at x=1053030; epsilon 4.770254935303178e-13. [Run 48846847823](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48846847823), job 150201485159, tested commit 6c39bae56a668a67d5c5975d563d6de4e002c171, canonical KMB SHA-256 9d201f6200297751d6e47166b973a88a31d32a622feb9186a880bfcf2e5c62b5. Selected split k=6,p=6,d1=2,d2=3, minspace orientation, 2272 CCX eliminated by replay. Width reduced 99->89 but score worse than INV-042 and INV-031.
