@@ -55,7 +55,7 @@ jobs:
         run: |
           salt=$(python -c 'import secrets; print(secrets.token_hex(16))')
           echo "$salt" > results/salt-1.txt
-          python -u official/verifiers/invsqrt/verify_submission_invsqrt.py results/invsqrt.kmb --shots-per-x 1 --salt "$salt" --max-workers 4 | tee results/official-1.json
+          python -u official/verifiers/invsqrt/verify_submission_invsqrt.py results/invsqrt.kmb --shots-per-x 1 --batch-size 292 --salt "$salt" --max-workers 4 | tee results/official-1.json
       - uses: actions/upload-artifact@v4
         with:
           name: invsqrt-${{ matrix.candidate }}-single-shot
