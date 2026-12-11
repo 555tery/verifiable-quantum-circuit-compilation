@@ -14,6 +14,10 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 | INV-006a | [Reversible paired normalization](wiki/results/INV-006a.md) | Reversible component |
 | INV-006b | [Chebyshev correction](wiki/results/INV-006b.md) | Certified classical datapath |
 
+| INV-007a | [Affine Walsh relabeling obstruction](wiki/results/INV-007a.md) | Exact structural limitation |
+| INV-007b | [Adaptive Chebyshev partition](wiki/results/INV-007b.md) | Certified classical datapath |
+| INV-007c | [Triangular bitwise polynomial translation](wiki/results/INV-007c.md) | Exact recurrence and certified classical datapath |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
