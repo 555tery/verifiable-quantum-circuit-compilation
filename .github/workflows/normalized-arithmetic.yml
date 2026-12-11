@@ -7,6 +7,7 @@ on:
       - 'invsqrt/normalized_horner.py'
       - 'invsqrt/heterogeneous_precision.py'
       - 'invsqrt/pair_normalizer.py'
+      - 'invsqrt/cheb_phase.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,9 +27,10 @@ jobs:
           mkdir -p results
           python invsqrt/normalized_horner.py | tee results/horner.jsonl
           python invsqrt/heterogeneous_precision.py | tee results/heterogeneous.jsonl
+          python invsqrt/cheb_phase.py | tee results/cheb.jsonl
           python - <<'PY'
           import json
-          for p in ['results/horner.jsonl','results/heterogeneous.jsonl']:
+          for p in ['results/horner.jsonl','results/heterogeneous.jsonl','results/cheb.jsonl']:
               rows=[json.loads(line) for line in open(p)]
               assert rows and all(r['bad']==0 and r['valid_inputs']==3133452 and r.get('certified_ratio_upper',r.get('bound',2))<1 for r in rows)
               print(p, len(rows), 'PASS')
