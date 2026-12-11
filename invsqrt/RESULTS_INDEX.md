@@ -164,7 +164,9 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-080 | [Actual source carry normalization](wiki/results/INV-080.md) | Full PASS unchanged; zero runtime carry calls |
 
-| INV-081 | [Dependency-preserving lifetime scheduling](wiki/results/INV-081.md) | Exact zero replay; parallel 64/256 gate block search; evaluation pending |
+| INV-081 | [Dependency-preserving lifetime scheduling](wiki/results/INV-081.md) | Both full PASS unchanged; peak-cut reduction only |
+
+| INV-082 | [Distant reachable-function cancellation](wiki/results/INV-082.md) | Exact cross-nonlinear CCX and phase function equality; full evaluation pending |
 
 ## Reference and validation
 
