@@ -102,7 +102,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-049 | [Exact partial evaluation on an extended address](wiki/results/INV-049.md) | Structural partial-evaluation identity; exhaustive small tests; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-050 | [Table-addressed signed radix-four product](wiki/results/INV-050.md) | Exact signed digit theorem; exhaustive macro experiments; official evaluation pending |
+| INV-050 | [Table-addressed signed radix-four product](wiki/results/INV-050.md) | Exact signed digit theorem; exhaustive macro experiments; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-051 | [Signed inner window and exact truncation defect](wiki/results/INV-051.md) | Structural defect identity; exact full-domain refit; official evaluation pending |
 
