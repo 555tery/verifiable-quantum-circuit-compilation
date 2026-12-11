@@ -98,7 +98,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-047 | [Independent weight-block phase accumulation](wiki/results/INV-047.md) | Exact block decomposition; exhaustive small tests; combined deferred split-slope circuit; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-048 | [Streamed coefficient digits and cyclic scale phase](wiki/results/INV-048.md) | Exact digit decomposition and phase-width theorem; finite experiments; official evaluation pending |
+| INV-048 | [Streamed coefficient digits and cyclic scale phase](wiki/results/INV-048.md) | Exact digit decomposition and phase-width theorem; finite experiments; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-049 | [Exact partial evaluation on an extended address](wiki/results/INV-049.md) | Structural partial-evaluation identity; exhaustive small tests; official evaluation pending |
 
