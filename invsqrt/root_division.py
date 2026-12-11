@@ -18,11 +18,11 @@ class LendArena(Arena):
 
 def clean_maj(c,a,b,t,z,invert=False):
     s=mark(c)
-    c.add('CX',a,z);c.add('CX',a,b);c.add('CX',a,t)
+    c.add('CX',a,b);c.add('CX',a,t)
     if invert:c.add('X',t)
     c.add('CCX',b,t,z)
     if invert:c.add('X',t)
-    c.add('CX',a,t);c.add('CX',a,b)
+    c.add('CX',a,t);c.add('CX',a,b);c.add('CX',a,z)
     return since(c,s)
 
 def high_add(c,ar,A,Y,cin,clean):
@@ -46,7 +46,7 @@ def high_add(c,ar,A,Y,cin,clean):
 def root(c,ar,X,top,clean):
     """X is even-length little endian unsigned word, top initially zero.
     Returns floor(sqrt(X)) and low bits of nonrestoring signed remainder.
-    Its omitted sign is NOT q[0]. The transformation is a permutation
+    Its omitted sign is 1 XOR q[0]. The transformation is a permutation
     on the supplied data and top bit, with clean work.
     """
     assert len(X)%2==0
@@ -192,7 +192,7 @@ def model(k,lo,hi):
     wc=(a0[q>>k]-s0[q>>k]*(q&((1<<k)-1)))>>FP
     cut=BPREC-GUARD
     T=-hw.keep(wc,delta&65535,cut)+(wc<<(16-cut))*(delta<0)
-    J=(T+(1<<(GUARD-1)))>>GUARD
+    J=(T+2)>>GUARD
     assert np.all((J>=-(1<<(JW-1)))&(J<(1<<(JW-1))))
     num=(1<<38)+(J<<GSHIFT)
     phase=(num<<P)//d
@@ -237,7 +237,7 @@ def build(k,table,root_clean,div_clean):
     S=ar.take(max(v[1].bit_length() for v in table.values()))
     load(c,ar,Q[k:],table,(A,S))
     hw.mul_window(c,ar,S,Q[:k],A,0,negative=True)
-    T=ar.take(JW+GUARD);const(c,T,1<<(GUARD-1))
+    T=ar.take(JW+GUARD);const(c,T,2)
     hw.mul_window(c,ar,A[FP:],f+H,T,BPREC-GUARD,negative=True,signed_b=True)
     prep=since(c,ss0);copy(c,T[GUARD:],J);undo(c,prep)
     ar.free(T,A,S,Freg);jops=since(c,s);stage('numerator_correction',s)
