@@ -137,3 +137,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-066: exact full-domain angle refit and snapping
 
 [Phase feature refit](results/INV-066.md) extracts all 33 rotation activations in one dyadic phase word, then uses exact integer feasibility and bounded LP to improve slack or remove arbitrary rotations. Independent official protocol on both lanes.
+
+## INV-067: local nonlinear pair collapse and source map
+
+[Affine pair collapse](results/INV-067.md) synthesizes affine windows exactly; map concrete upstream divider/carry functions for structural modifications. Do not equate repeated official PASS of identical artifacts with progress.
