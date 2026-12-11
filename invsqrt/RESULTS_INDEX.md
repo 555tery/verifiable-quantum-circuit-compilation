@@ -114,9 +114,9 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-055 | [Midpoint-folded triangular square](wiki/results/INV-055.md) | Reuse INV-021 folding in independent square architecture; eight exact full-domain fits; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-056 | [Lattice-constrained folded slope](wiki/results/INV-056.md) | Common zero digit theorem; ten exact full-domain fits; official evaluation pending |
+| INV-056 | [Lattice-constrained folded slope](wiki/results/INV-056.md) | Common zero digit theorem; ten exact full-domain fits; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-057 | [Joint slope and curvature lattice](wiki/results/INV-057.md) | Exact common-zero shift; seven full-domain fits; official evaluation pending |
+| INV-057 | [Joint slope and curvature lattice](wiki/results/INV-057.md) | Exact common-zero shift; seven full-domain fits; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 ## Reference and validation
 

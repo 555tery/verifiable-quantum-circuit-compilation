@@ -189,3 +189,11 @@ Full official PASS; score 457893.68504716473, Q=88, CCX=4672, R=75, T=1, 2005409
 ## INV-055 receipt
 
 Full official PASS; score 425293.1497716434, Q=86, CCX=4433, R=73, T=1, 200540928 shots. Worst error ratio 0.7658181240212272 at x=1052671; epsilon 5.854827013535318e-13. [Run 48858847370](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48858847370), job 150243939453, tested commit cbaffd17e40fd1bbc9619d09a4ccbe7152d4c117, canonical KMB SHA-256 4e97a866368e2782a989feb0771889f032dd9571aaf2bfc8fdbbdb3a97b3e1a2. Selected k6,p5,d1=2,d2=3,delta=-2, square14, linear23, quadratic15, buffer, chunk4, rank3, 2340 CCX erasures. No incumbent improvement.
+
+## INV-056 receipt
+
+Full official PASS; score 365121.52385494683, Q=79, CCX=4121, R=69, T=1, 200540928 shots. Worst error ratio 0.8989497775608764 at x=51328; epsilon 1.7819622389337583e-13. [Run 48860229729](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48860229729), job 150248849391, tested commit 81a8cc5d6f3d7c6a854ac9a09b66325ebad01a6d, canonical KMB SHA-256 0d1691a366fbe6dd2db3c808e69d8a16e249fc0befa176bd954c881700cabf68. No incumbent improvement; polynomial architecture paused.
+
+## INV-057 receipt
+
+Full official PASS; score 361181.36625569, Q=79, CCX=4088, R=69, T=1, 200540928 shots. Worst error ratio 0.6631022798039973 at x=1036280; epsilon 5.981071203199729e-13. [Run 48861278304](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48861278304), job 150252538213, tested commit afe12d1764198fbee0653204a3cfdc84d00c13b3, canonical KMB SHA-256 7ad156a44ee921ddb29f27f77f7c70277e993a06605bc77a8eabd9aa8f2e33b1. No incumbent improvement; polynomial architecture paused.
