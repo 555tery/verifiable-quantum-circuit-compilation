@@ -77,3 +77,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-052: local variable Booth digits
 
 [Local modified Booth window](results/INV-052.md) gives a one-sided defect <=h and eliminates the need for a separate variable signed-digit register. Full-domain exact refit accepted four configurations. Evaluate combined signed high slope, original inner product and dynamic outer digits; report full score, including shift overhead.
+
+## INV-053: biased signed blocks
+
+[Biased Booth blocks](results/INV-053.md) eliminate sign-specific phase extraction and full outer accumulator by folding fixed block biases into the intercept. Compare reachable-bound short words against unsplit control and full official score.
