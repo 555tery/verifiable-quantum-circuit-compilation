@@ -136,9 +136,11 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-066 | [Exact phase feature refit](wiki/results/INV-066.md) | Full-domain phase extraction, integer margin and rotation snap experiments; Full PASS; unchanged circuit |
 
-| INV-067 | [Exact affine pair collapse](wiki/results/INV-067.md) | Local ANF proof on arbitrary states; official evaluation pending |
+| INV-067 | [Exact affine pair collapse](wiki/results/INV-067.md) | Local ANF proof on arbitrary states; Full PASS; unchanged circuit |
 
 | INV-068 | [Clean carry gadget fusion](wiki/results/INV-068.md) | Source-motivated local phase proof; fusion and packing; official evaluation pending |
+
+| INV-069 | [Predicate-restricted affine and quadratic phase](wiki/results/INV-069.md) | Exact proof after projected search; official evaluation pending |
 
 ## Reference and validation
 

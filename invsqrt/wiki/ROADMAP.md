@@ -145,3 +145,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-068: concrete carry gadget fusion
 
 [Carry fusion](results/INV-068.md) targets the compute/copy/HMR pattern identified in the upstream parity carry function. Test exact local identities and resulting physical packing, without bypassing upstream source hash checks.
+
+## INV-069: predicate-restricted algebraic proofs
+
+[Predicate phase](results/INV-069.md) searches conditional affine CCX and quadratic CCZ representations, with exact full symbolic validation of projected proposals. Only 13 CCZ in v155; not expected to close the external gap by phase corrections alone.
