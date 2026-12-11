@@ -54,6 +54,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-025 | [Measurement-based rank contractions](wiki/results/INV-025.md) | Exact algebraic rewrite; official evaluation pending |
 
+| INV-026 | [Signed joint dyadic filtration and exact interval feasibility](wiki/results/INV-026.md) | Exact restricted feasibility theorem; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
