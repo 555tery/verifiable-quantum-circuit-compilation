@@ -42,6 +42,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-019 | [Exact phase compression by Boolean carry identities](wiki/results/INV-019.md) | Exact algebraic identity and restricted synthesis; official evaluation pending |
 
+| INV-020 | [Support quotient and weighted carry synthesis](wiki/results/INV-020.md) | Exact algebraic identities and restricted dynamic program; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
