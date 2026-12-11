@@ -100,7 +100,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-048 | [Streamed coefficient digits and cyclic scale phase](wiki/results/INV-048.md) | Exact digit decomposition and phase-width theorem; finite experiments; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-049 | [Exact partial evaluation on an extended address](wiki/results/INV-049.md) | Structural partial-evaluation identity; exhaustive small tests; official evaluation pending |
+| INV-049 | [Exact partial evaluation on an extended address](wiki/results/INV-049.md) | Structural partial-evaluation identity; exhaustive small tests; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-050 | [Table-addressed signed radix-four product](wiki/results/INV-050.md) | Exact signed digit theorem; exhaustive macro experiments; official evaluation pending |
 
