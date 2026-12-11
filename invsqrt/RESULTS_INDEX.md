@@ -118,7 +118,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-057 | [Joint slope and curvature lattice](wiki/results/INV-057.md) | Exact common-zero shift; seven full-domain fits; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-058 | [In-place nonrestoring root and division reference](wiki/results/INV-058.md) | Compact root, exact centered numerator model, gate tests; official evaluation pending |
+| INV-058 | [In-place nonrestoring root and division reference](wiki/results/INV-058.md) | Compact root, exact centered numerator model, gate tests; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-059 | [Recycled numerator and streamed zero-feed divider](wiki/results/INV-059.md) | Exact sign-history congruence; reusable quotient tail; official evaluation pending |
 

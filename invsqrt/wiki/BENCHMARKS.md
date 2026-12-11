@@ -197,3 +197,7 @@ Full official PASS; score 365121.52385494683, Q=79, CCX=4121, R=69, T=1, 2005409
 ## INV-057 receipt
 
 Full official PASS; score 361181.36625569, Q=79, CCX=4088, R=69, T=1, 200540928 shots. Worst error ratio 0.6631022798039973 at x=1036280; epsilon 5.981071203199729e-13. [Run 48861278304](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48861278304), job 150252538213, tested commit afe12d1764198fbee0653204a3cfdc84d00c13b3, canonical KMB SHA-256 7ad156a44ee921ddb29f27f77f7c70277e993a06605bc77a8eabd9aa8f2e33b1. No incumbent improvement; polynomial architecture paused.
+
+## INV-058 receipt (corrected run)
+
+Full official PASS; score 693874.62529822, Q=113, CCX=5912, R=33, T=1, 200540928 shots. Worst error ratio 0.7834293726636113 at x=1398302; epsilon 9.501662829551101e-13. [Run 48866010411](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48866010411), job 150269369288, tested commit 3b2e62417c78afee1e4c3e2fd89240ccd13db057, canonical KMB SHA-256 3430f840ef180b915ee10725425d57b5492a9dbb4cd2f50e7485f9020dd7a491. Selected k5, root_clean8, division_clean4, 2264 erasures. Actual root standalone roundtrip CCX by (Q,clean)=(32,0):334, (34,2):288, (36,4):250, (40,8):198, all 4194304 basis states. Main peak is numerator correction, not root/divider; no incumbent improvement.
