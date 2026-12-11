@@ -60,11 +60,13 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-028 | [Joint coefficient lattice synthesis](wiki/results/INV-028.md) | Exact restricted intercept feasibility and linear obstruction; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-029 | [Adaptive affine approximation and joint lookup](wiki/results/INV-029.md) | Exact local feasibility; square-free architecture; official evaluation pending |
+| INV-029 | [Adaptive affine approximation and joint lookup](wiki/results/INV-029.md) | Exact local feasibility; square-free architecture; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-030 | [Block ANF rank factorization of QROM](wiki/results/INV-030.md) | Exact local rank decomposition; official evaluation pending |
 
 | INV-031 | [Global ANF slices and streamed monomial controls](wiki/results/INV-031.md) | Exact global slice factorization; official evaluation pending |
+
+| INV-032 | [Output-space basis optimization of mixed tensor](wiki/results/INV-032.md) | Exact mixed tensor factorization; official evaluation pending |
 
 ## Reference and validation
 
