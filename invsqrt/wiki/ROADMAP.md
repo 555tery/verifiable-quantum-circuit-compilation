@@ -113,3 +113,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-060: narrow numerator coefficient
 
 [Interval numerator refit](results/INV-060.md) uses exact quotient constraints to fit per-address rounding bias and narrow coefficients. Signed direct accumulation avoids full row buffers; test full official score with corrected lifetimes. Avoid extrapolating local arithmetic width into overall score.
+
+## INV-061: short residual product and live ranges
+
+[Split signed residual](results/INV-061.md) uses three constant low bits of delta, a nine-bit signed low accumulator, and a ten-bit high residual. Remove centering flags before interpolation and compare unloading slope before multiplication. Full-domain exact phase unchanged; test against INV-060 and incumbent.
