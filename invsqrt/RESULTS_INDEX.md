@@ -152,6 +152,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-074 | [Cubic phase resynthesis](wiki/results/INV-074.md) | Exact sign polynomial decomposition; evaluation pending |
 
+| INV-075 | [Nonlinear endpoint lending](wiki/results/INV-075.md) | Exact one-AND endpoint identities; bounded peak-width search; evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
