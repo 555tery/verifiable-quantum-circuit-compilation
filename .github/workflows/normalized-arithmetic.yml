@@ -1,0 +1,68 @@
+name: Normalized arithmetic research
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/normalized-arithmetic.yml'
+      - 'invsqrt/normalized_horner.py'
+      - 'invsqrt/heterogeneous_precision.py'
+      - 'invsqrt/pair_normalizer.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.5.5 kickmix==1.0.0
+      - name: Exhaustive fixed-point tests
+        shell: bash
+        run: |
+          mkdir -p results
+          python invsqrt/normalized_horner.py | tee results/horner.jsonl
+          python invsqrt/heterogeneous_precision.py | tee results/heterogeneous.jsonl
+          python - <<'PY'
+          import json
+          for p in ['results/horner.jsonl','results/heterogeneous.jsonl']:
+              rows=[json.loads(line) for line in open(p)]
+              assert rows and all(r['bad']==0 and r['valid_inputs']==3133452 and r.get('certified_ratio_upper',r.get('bound',2))<1 for r in rows)
+              print(p, len(rows), 'PASS')
+          PY
+      - name: Exhaustive reversible normalizer test
+        shell: bash
+        run: python invsqrt/pair_normalizer.py --out results/pair_normalizer.kmx | tee results/normalizer.jsonl
+      - name: Native Kickmix normalizer check
+        shell: bash
+        run: |
+          python - <<'PY' | tee results/native-normalizer.json
+          import kickmix as km
+          import random, json
+          c=km.Circuit.from_file('results/pair_normalizer.kmx',format='kmx')
+          s=c.operation_statistics()
+          assert c.num_qubits==26 and s.num_toffoli_like==135
+          rng=random.Random(631)
+          xs=sorted({0,2**22-1,*[v for k in range(22) for v in (2**k-1,2**k,2**k+1) if 0<=v<2**22],*rng.sample(range(2**22),8192)})
+          for start in range(0,len(xs),256):
+              block=xs[start:start+256]
+              sim=km.Simulator(batch_size=len(block));sim.use_same_registers_as(c)
+              for i,x in enumerate(block):sim.write_within_shot('x',i,x)
+              sim.do(c)
+              for i,x in enumerate(block):
+                  shift=20 if x==0 else 2*((22-x.bit_length())//2)
+                  if x==0:shift=30
+                  flags=sim.read_within_shot('shift_rev',i,out=int)
+                  s2=sum(1<<j for j in range(4) if (shift//2)&(1<<(3-j)))
+                  assert flags==s2 and sim.read_within_shot('x',i,out=int)==x<<shift, (x,flags,s2)
+          print(json.dumps(dict(status='PASS',samples=len(xs),qubits=c.num_qubits,forward_ccx=s.num_toffoli_like,roundtrip_ccx=2*s.num_toffoli_like)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: normalized-research-results
+          path: results/
+          retention-days: 7
