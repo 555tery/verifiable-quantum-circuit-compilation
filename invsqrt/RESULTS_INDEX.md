@@ -102,6 +102,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-049 | [Exact partial evaluation on an extended address](wiki/results/INV-049.md) | Structural partial-evaluation identity; exhaustive small tests; official evaluation pending |
 
+| INV-050 | [Table-addressed signed radix-four product](wiki/results/INV-050.md) | Exact signed digit theorem; exhaustive macro experiments; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)

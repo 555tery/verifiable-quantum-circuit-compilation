@@ -65,3 +65,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-049: exact partial evaluation
 
 [Extended-address partial evaluation](results/INV-049.md) trades high residual bits for pre-evaluated intercepts and optional slope constants, reducing multiplication widths without changing the certified phase. Compare against g=0 cyclic-phase control; do not claim a gain if expanded QROM outweighs arithmetic savings.
+
+## INV-050: signed digit high product
+
+[Signed radix-four product](results/INV-050.md) reduces binary addition rows of the unfiltered high slope product via table-addressed digit flags, controlled shifts and sign complement. Positive-cut windows are deliberately left unchanged. Compare matched binary resource proxies and official full score, including extra controls/lookup cost.
