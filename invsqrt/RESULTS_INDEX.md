@@ -160,9 +160,11 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-078 | [Signed parity coefficient residues](wiki/results/INV-078.md) | Macro PASS; 21.89% fewer low-weight literals vs canonical |
 
-| INV-079 | [Intermediate source circuit screening](wiki/results/INV-079.md) | Real build intermediates; official cost/width lanes pending |
+| INV-079 | [Intermediate source circuit screening](wiki/results/INV-079.md) | Both lanes full PASS; worse than final v155 |
 
-| INV-080 | [Actual source carry normalization](wiki/results/INV-080.md) | Parallel instrumented source builds; official candidate evaluation pending |
+| INV-080 | [Actual source carry normalization](wiki/results/INV-080.md) | Full PASS unchanged; zero runtime carry calls |
+
+| INV-081 | [Dependency-preserving lifetime scheduling](wiki/results/INV-081.md) | Exact zero replay; parallel 64/256 gate block search; evaluation pending |
 
 ## Reference and validation
 
