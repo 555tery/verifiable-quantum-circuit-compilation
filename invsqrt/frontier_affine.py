@@ -17,7 +17,7 @@ def fmt(a):
         v=format(Decimal(a.numerator)/Decimal(a.denominator),'f')
         assert Fraction(v)==a
         return v if '.' in v else v+'.0'
-def rewrite(lines,q,inputs,gaussian=False,trace=None):
+def rewrite(lines,q,inputs,gaussian=False,trace=None,scoped=False,term_cap=8,degree_cap=2):
     # All 2^22 assignments, rather than a verifier sample.
     n=1<<len(inputs);mask=(1<<n)-1;x=np.arange(n,dtype=np.uint32)
     w=[0]*q
@@ -26,17 +26,19 @@ def rewrite(lines,q,inputs,gaussian=False,trace=None):
     label=max([int(z) for line in lines for z in re.findall(r'\bb(\d+)\b',line)]+[-1])+1
     def emit(s):out.append(s)
     symbols={};generation=0;stack=[]
-    def fresh(name):
+    def new_symbol():
         nonlocal generation
         generation+=1
-        symbols[name]={frozenset([generation]):mask}
+        return {frozenset([generation]):mask}
+    def fresh(name):
+        symbols[name]=new_symbol()
         return symbols[name]
     def local_outcome(cond):
         if not cond:return mask
         name=cond.split()[-1]
         return symbols[name] if name in symbols else fresh(name)
     def outcome(cond):
-        return AND(stack[-1],local_outcome(cond)) if stack else local_outcome(cond)
+        return AND(stack[-1],local_outcome(cond)) if stack and not scoped else local_outcome(cond)
     def terms(a):
         if isinstance(a,int):return {frozenset():a} if a else {}
         return a
@@ -44,7 +46,7 @@ def rewrite(lines,q,inputs,gaussian=False,trace=None):
         d={k:v for k,v in d.items() if v}
         if not d:return 0
         if set(d)=={frozenset()}:return d[frozenset()]
-        if len(d)>8 or any(len(k)>2 for k in d):return None
+        if len(d)>term_cap or any(len(k)>degree_cap for k in d):return None
         return d
     def XOR(a,b):
         if a is None or b is None:return None
@@ -61,9 +63,14 @@ def rewrite(lines,q,inputs,gaussian=False,trace=None):
             for l,z in terms(b).items():
                 m=k|l;d[m]=d.get(m,0)^(v&z)
         return canon(d)
+    def mux(p,old,new):
+        if old==new:return old
+        if p==0:return old
+        if p==mask:return new
+        return XOR(old,AND(XOR(old,new),p))
     def update(t,v,conditional):
         old=w[t]
-        if not conditional and not stack:w[t]=v
+        if not conditional and (scoped or not stack):w[t]=v
         elif old is not None and v==old:return
         else:w[t]=XOR(old,AND(XOR(old,v),outcome(conditional)))
         if not isinstance(old,int) and isinstance(w[t],int):counts['branch_recovered']+=1
@@ -135,9 +142,26 @@ def rewrite(lines,q,inputs,gaussian=False,trace=None):
             cond=' if '+tok[j+1];tok=tok[:j]
         qs=[int(t[1:]) for t in tok[1:] if re.fullmatch(r'q\d+',t)]
         if op=='PUSH_CONDITION':
-            assert cond;stack.append(outcome(cond));emit(raw);continue
+            assert cond
+            pred=outcome(cond)
+            if scoped:stack.append((pred,w.copy(),symbols.copy()))
+            else:stack.append(pred)
+            emit(raw);continue
         if op=='POP_CONDITION':
-            assert stack;stack.pop();emit(raw);continue
+            assert stack;frame=stack.pop()
+            if scoped:
+                pred,before,old_symbols=frame
+                for k,old in enumerate(before):
+                    after=w[k];w[k]=mux(pred,old,after)
+                    if isinstance(w[k],int) and (not isinstance(after,int) or after!=w[k]):
+                        counts['scope_join_recovered']+=1
+                for name in set(old_symbols)|set(symbols):
+                    # An absent prior label is conservatively arbitrary.
+                    old=old_symbols[name] if name in old_symbols else new_symbol()
+                    new=symbols[name] if name in symbols else old
+                    symbols[name]=mux(pred,old,new)
+                counts['scopes_joined']+=1
+            emit(raw);continue
         if op=='BIT_INVERT':
             names=[z for z in tok[1:] if re.fullmatch(r'b\d+',z)]
             assert len(names)==1,s
@@ -173,7 +197,11 @@ def rewrite(lines,q,inputs,gaussian=False,trace=None):
             assert len(qs)==1
             update(qs[0],0,cond)
             for name in tok[1:]:
-                if re.fullmatch(r'b\d+',name):fresh(name)
+                if re.fullmatch(r'b\d+',name):
+                    if scoped and cond:
+                        old=symbols[name] if name in symbols else new_symbol()
+                        symbols[name]=mux(outcome(cond),old,new_symbol())
+                    else:fresh(name)
             emit(raw);continue
         if op=='Z_POW':
             assert len(qs)==1 and len(tok)==3
@@ -237,10 +265,24 @@ def test():
     out,c,_=rewrite(lines,4,[0,1],True)
     assert c.get('gaussian_forms')==1 and c.get('affine_ccx')==1,(out,c)
     assert all(s.startswith('CX ') for s in out[-3:]),out
+    # On a hypothetical taken branch, a computed product is deterministic
+    # and reusable even though the same wire is globally measurement-dependent.
+    lines=['HMR q4 b0','PUSH_CONDITION if b0','CCX q0 q1 q2',
+           'CX q2 q3','CCX q0 q1 q2','POP_CONDITION']
+    old,oc,_=rewrite(lines,5,[0,1],True)
+    new,nc,_=rewrite(lines,5,[0,1],True,scoped=True)
+    assert nc.get('affine_ccx',0)>oc.get('affine_ccx',0),(old,new,oc,nc)
+    assert 'CX q3 q2' in new and nc['scopes_joined']==1,(new,nc)
+    # Nested scopes and a frozen condition with in-branch inversion.
+    lines=['HMR q4 b0','PUSH_CONDITION if b0','BIT_INVERT b0',
+           'PUSH_CONDITION if b0','X q2','POP_CONDITION',
+           'POP_CONDITION','CCX q2 q1 q3']
+    new,nc,_=rewrite(lines,5,[0,1],True,scoped=True)
+    assert nc.get('zero_product_ccx',0)==1,(new,nc)
     return c
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('baseline');p.add_argument('out');p.add_argument('--gaussian',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('baseline');p.add_argument('out');p.add_argument('--gaussian',action='store_true');p.add_argument('--scoped',action='store_true');p.add_argument('--wide',action='store_true');a=p.parse_args()
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     baseline=km.Circuit.from_file(a.baseline,format='kmb')
     baseline.to_file(str(out/'baseline.kmx'),format='kmx')
@@ -248,7 +290,7 @@ def main():
     inputs=[int(m.group(1)) for s in lines if (m:=re.fullmatch(r'APPEND_TO_REGISTER q(\d+) r0',s.strip()))]
     assert len(inputs)==22 and len(set(inputs))==22
     print(json.dumps(dict(instruction_census=dict(Counter(s.split()[0] for s in lines if s.strip() and not s.lstrip().startswith('#'))))),flush=True)
-    new,counts,known=rewrite(lines,baseline.num_qubits,inputs,a.gaussian)
+    new,counts,known=rewrite(lines,baseline.num_qubits,inputs,a.gaussian,scoped=a.scoped,term_cap=24 if a.wide else 8,degree_cap=3 if a.wide else 2)
     (out/'invsqrt.kmx').write_text('\n'.join(new)+'\n')
     c=km.Circuit.from_file(str(out/'invsqrt.kmx'),format='kmx')
     c.to_file(str(out/'invsqrt.kmb'),format='kmb')

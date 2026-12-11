@@ -129,3 +129,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-064: physical packing on actual frontier
 
 [Lifetime packing](results/INV-064.md) reuses globally zero wires, optionally compresses equal deterministic functions and restores physical input mapping. Test two variants of actual v155 instead of further local arithmetic tuning.
+
+## INV-065: branch-local proof instead of global predicate multiplication
+
+[Structured scope analysis](results/INV-065.md) evaluates each hypothetical taken branch locally then joins by exact mux at POP. Test whether this exposes dependencies lost by INV-063's globally bounded symbolic tracking.

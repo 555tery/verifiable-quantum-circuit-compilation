@@ -132,6 +132,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-064 | [Certified physical lifetime packing](wiki/results/INV-064.md) | Exact zero reuse and duplicate quotient with conditional scopes; official evaluation pending |
 
+| INV-065 | [Structured branch-local scope analysis](wiki/results/INV-065.md) | Exact mux join with two complexity caps; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)

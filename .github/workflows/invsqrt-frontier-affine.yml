@@ -1,10 +1,9 @@
-name: Invsqrt frontier lifetime packing
+name: Invsqrt frontier structured scope analysis
 on:
   push:
     branches: [task-1-invsqrt]
     paths:
       - 'invsqrt/frontier_affine.py'
-      - 'invsqrt/frontier_pack.py'
       - '.github/workflows/invsqrt-frontier-affine.yml'
   workflow_dispatch:
 permissions:
@@ -18,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         lane: [v155]
-        variant: [zero, duplicate]
+        variant: [scoped, scoped-wide]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,10 +54,10 @@ jobs:
           mkdir -p results
           cp input/acquisition.json results/
           if [ -d input/LICENSES ]; then cp -r input/LICENSES results/; fi
-          if [ "${{ matrix.variant }}" = duplicate ]; then
-            python invsqrt/frontier_pack.py input/invsqrt.kmb results --duplicate | tee results/generator.log
+          if [ "${{ matrix.variant }}" = scoped-wide ]; then
+            python invsqrt/frontier_affine.py input/invsqrt.kmb results --gaussian --scoped --wide | tee results/generator.log
           else
-            python invsqrt/frontier_pack.py input/invsqrt.kmb results | tee results/generator.log
+            python invsqrt/frontier_affine.py input/invsqrt.kmb results --gaussian --scoped | tee results/generator.log
           fi
       - uses: actions/checkout@v4
         with:
