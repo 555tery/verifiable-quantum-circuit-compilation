@@ -105,3 +105,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-058: root-coordinate baseline
 
 [In-place root and reciprocal division](results/INV-058.md) replaces the polynomial architecture by a standard nonrestoring digit recurrence with compact reversible coordinates. Four remainder bits cleared by Clifford; independently checked gate macros and full-domain numerical approximation. First end-to-end baseline retains numerator work and quotient bits; next target live-range overlap and direct divider row reuse, not local polynomial tuning.
+
+## INV-059: remove duplicate numerator and stream zero-feed quotient
+
+[Zero-feed history](results/INV-059.md) gives exact recovery of prior signs from current residue and odd divisor, allowing coherent cleanup after each phase group. Keep correction target as feed directly instead of compute-copy-uncompute. Compare actual official score against corrected INV-058 and incumbent.
