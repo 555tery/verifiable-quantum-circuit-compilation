@@ -129,3 +129,7 @@ Full official PASS; score 280294.3250279184, Q=73, CCX=2170, R=228, T=1, 2005409
 ## INV-040 receipt
 
 Full official PASS; score 4272340.252471607, Q=185, CCX=22876, R=32, T=1, 200540928 shots. Worst error ratio 0.5330700930891458 at x=257919, epsilon 1.720151579854378e-12. [Run 48843648357](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48843648357), job 150190029526, tested commit 5e2c9a4935c76e4ea43ec598939f3516300c1b36, canonical KMB SHA-256 0d42c4cd8c7f1a10599ce136968457de4b7d716f42e4e1df04bdef82fccbc000. Forward stage CCX: normalize 135, seed 3720, residual 4798, correction 2606, output integer 50; phase roundtrip 258. No new record.
+
+## INV-041 receipt
+
+Full official PASS; score 1424529.944211655, Q=149, CCX=9340, R=32, T=1, 200540928 shots. Worst error ratio 0.7470375970208466 at x=1007487; epsilon 1.1029288471437154e-12. [Run 48844280247](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48844280247), job 150192296649, tested commit 0f85a055b25bb7df1e50da7037216f222f2978f9, canonical KMB SHA-256 11cac54cc678e5c900606291b8823c331bf1bd5762bf754e0d41b4c00f0055a5. Selected h=22,g=14, residual width16, second accumulator16, signed correction width11, removed 5780 CCX via exact HMR erasure. No incumbent improvement.
