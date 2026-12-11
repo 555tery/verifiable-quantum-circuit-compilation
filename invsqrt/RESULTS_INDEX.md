@@ -54,7 +54,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-025 | [Measurement-based rank contractions](wiki/results/INV-025.md) | Exact algebraic rewrite; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-026 | [Signed joint dyadic filtration and exact interval feasibility](wiki/results/INV-026.md) | Exact restricted feasibility theorem; official evaluation pending |
+| INV-026 | [Signed joint dyadic filtration and exact interval feasibility](wiki/results/INV-026.md) | Exact restricted feasibility theorem; [Full official PASS](wiki/BENCHMARKS.md) |
 
 | INV-027 | [Row-local compensation and common dyadic lattice](wiki/results/INV-027.md) | Exact restricted feasibility and divisibility theorems; official evaluation pending |
 

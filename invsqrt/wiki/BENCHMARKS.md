@@ -12,10 +12,10 @@ Use original verifier JSON for measured scores and distinguish single-shot, full
 
 | Comparator | Standalone invsqrt cost | Evidence |
 |---|---:|---|
-| Our best full official PASS (INV-025) | 378525.5354086132 | [Run 48819967755](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48819967755) |
+| Our best full official PASS (INV-026) | 301401.90430629294 | [Run 48821946189](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48821946189) |
 | Best previously identified public external measurement (ozertuu lineage, Q=36) | 60127.786384860774 | [December 10 external receipt](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-12-10-exp163-hybrid-chemistry.json); not independently reproduced or proved global record |
 
-INV-025 improves the preceding confirmed best INV-022 by 1.3866%. It remains 6.2954 times the identified external cost; a further 84.1153% reduction would tie that reference. INV-026 is pending. See [comparison policy](CONTRIBUTING.md).
+INV-026 improves the preceding confirmed best INV-025 by 20.3747%. It remains 5.0127 times the identified external cost; a further 80.0506% reduction would tie that reference. INV-027 pending. See [comparison policy](CONTRIBUTING.md).
 
 ## Full official receipts (2026-12-11)
 
@@ -88,3 +88,7 @@ INV-024: generator failure at strict improvement assertion, after exact phase co
 ## INV-025 receipt
 
 Full official PASS; score 378525.5354086132, Q=69, mean Toffoli-like 2584, general rotations 394, base T=1, 200540928 shots. Worst error/tolerance 0.7776336669921875 at x=1; rotation epsilon 1.0320549770858841e-13. Selected orthogonal_False source, 61 measurement rank contractions, 77 virtual CCX, 385 virtual HMR, 1675 rank extensions, 909 rank replacements, 1614 physical HMR contractions, peak affine rank 69. [Run 48819967755](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48819967755), job 150105844796, tested commit 82cc819fe0c05e5fda90a16899db45132889424b; canonical KMB SHA-256 8b60dab4672f6f838129e0263ef40dbf4f316e936e80444dfb3b77d7da0fa9a4.
+
+## INV-026 receipt
+
+Full official PASS; score 301401.90430629294, Q=69, mean Toffoli-like 2316, general rotations 276, base T=1, 200540928 shots. Worst error/tolerance 0.8888168334960938 at x=1048576; rotation epsilon 7.302771748697703e-14. Selected rank_collected, h1=13,h2=14,k=25524, feasible interval [19661,31387], 195 product predicates removed, 224 feasible pairs. [Run 48821946189](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48821946189), job 150112888881, tested commit 496f33fdf37e01060a61ef45c875eb51db0536a3; canonical KMB SHA-256 381bb885aa9d7a44980b12737475ea942b01224a172681f646ab13bb3b397be5.
