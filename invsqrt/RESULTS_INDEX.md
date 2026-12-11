@@ -46,7 +46,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-021 | [Affine residual folding and heterogeneous precision](wiki/results/INV-021.md) | Exact algebraic identity and rational error certificate; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-022 | [Affine-span quotient and global phase collection](wiki/results/INV-022.md) | Exact algebraic rewrite; official evaluation pending |
+| INV-022 | [Affine-span quotient and global phase collection](wiki/results/INV-022.md) | Exact algebraic rewrite; [Full official PASS](wiki/BENCHMARKS.md) |
 
 | INV-023 | [Orthogonal idempotents and live-register quotient](wiki/results/INV-023.md) | Exact algebraic identities and restricted synthesis; official evaluation pending |
 

@@ -12,10 +12,10 @@ Use original verifier JSON for measured scores and distinguish single-shot, full
 
 | Comparator | Standalone invsqrt cost | Evidence |
 |---|---:|---|
-| Our best full official PASS (INV-021) | 413216.01604519127 | [Run 48814684765](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48814684765) |
-| Best identified public external measurement (ozertuu lineage, Q=36) | 60127.786384860774 | [December 10 external receipt](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-12-10-exp163-hybrid-chemistry.json); no stronger standalone receipt identified in current search; not independently reproduced or proved global record |
+| Our best full official PASS (INV-022) | 383847.78491802793 | [Run 48815715890](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48815715890) |
+| Best identified public external measurement (ozertuu lineage, Q=36) | 60127.786384860774 | [December 10 external receipt](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-12-10-exp163-hybrid-chemistry.json), rechecked December 11; not independently reproduced or proved global record |
 
-INV-021 improves the preceding confirmed best INV-020 by 7.3206%. It remains 6.8723 times the identified external cost; a further 85.4488% reduction would tie that reference. INV-022 is pending. See [comparison policy](CONTRIBUTING.md).
+INV-022 improves the preceding confirmed best INV-021 by 7.1072%. It remains 6.3839 times the identified external cost; a further 84.3355% reduction would tie that reference. INV-023 is pending. See [comparison policy](CONTRIBUTING.md).
 
 ## Full official receipts (2026-12-11)
 
@@ -74,3 +74,7 @@ Both full official PASS, base T=1, worst error/tolerance 0.7533003413700022 at x
 ## INV-021 receipt
 
 Full official PASS; score 413216.01604519127, Q=69, mean Toffoli-like 2723, general rotations 442, base T=1, 200540928 shots. Worst error/tolerance 0.7776336669921875 at x=1; rotation epsilon 9.199766085335709e-14. [Run 48814684765](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48814684765), job 150087069236, tested commit 492a38b4edee9a1cbdaae9a95abc109e00415d18; canonical KMB SHA-256 47fe183b06631c6da3da3c88dd43b542da7ed700f85c401daf2c652130393b63.
+
+## INV-022 receipt
+
+Full official PASS; score 383847.78491802793, Q=69, mean Toffoli-like 2646, general rotations 396, base T=1, 200540928 shots. Worst error/tolerance 0.7776336669921875 at x=1; rotation epsilon 1.0268425782117129e-13. Selected INV-021 before-erasure affine-span optimization; 28 single-wire, 88 affine-span and 316 zero-product rewrites before subsequent passes; 445 to 399 total phase instructions, including Clifford and T. [Run 48815715890](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48815715890), job 150090733498, tested commit 29f0c2b805c84131f538150b9a5c139a1cb758f5; canonical KMB SHA-256 7773dbbae1533922d0daf30fdf1407ca43f0d7da4ee969530bace0fd96c5e7c6.
