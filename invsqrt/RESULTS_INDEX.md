@@ -48,6 +48,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-022 | [Affine-span quotient and global phase collection](wiki/results/INV-022.md) | Exact algebraic rewrite; official evaluation pending |
 
+| INV-023 | [Orthogonal idempotents and live-register quotient](wiki/results/INV-023.md) | Exact algebraic identities and restricted synthesis; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
