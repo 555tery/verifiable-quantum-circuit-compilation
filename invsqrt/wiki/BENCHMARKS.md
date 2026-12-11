@@ -15,7 +15,7 @@ Use original verifier JSON for measured scores and distinguish single-shot, full
 | Our best full official PASS (INV-031) | 275031.59618394874 | [Run 48828473329](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48828473329) |
 | Best previously identified public external measurement (ozertuu lineage, Q=36) | 60127.786384860774 | [December 10 external receipt](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-12-10-exp163-hybrid-chemistry.json); not independently reproduced or proved global record |
 
-INV-031 improves the preceding confirmed best INV-028 by 1.4879%. It remains 4.5741 times the identified external cost; a further 78.1379% reduction would tie that reference. INV-029 full PASS but worse than the record. INV-030 full PASS but not better than INV-031; INV-032/033 pending. See [comparison policy](CONTRIBUTING.md).
+INV-031 improves the preceding confirmed best INV-028 by 1.4879%. It remains 4.5741 times the identified external cost; a further 78.1379% reduction would tie that reference. INV-029 full PASS but worse than the record. INV-030 full PASS but not better than INV-031; INV-032 full PASS but not better than INV-031; INV-033/034 pending. See [comparison policy](CONTRIBUTING.md).
 
 ## Full official receipts (2026-12-11)
 
@@ -113,3 +113,7 @@ Full official PASS; score 275031.59618394874, Q=67, CCX=2179, R=262, T=1, 200540
 ## INV-030 receipt
 
 Full official PASS; score 276706.59618394874, Q=67, CCX=2204, R=262, T=1, 200540928 shots. Selected contraction_collected, quadratic architecture k=3 block rank decomposition, rank sums (168,168,119), same phase as INV-028. Worst ratio 0.853334227696719 at x=16639; epsilon 1.1090872359054539e-13. [Run 48827622011](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48827622011), job 150133054766, tested commit b472e4e36b596c2542b2e96c9adaa585198a2bd1, KMB SHA-256 d4340e7f51dbb6cf3cb8d7a8e7a5e9d87a333e6040a992b5d7390dc53d766594. Improved INV-028 but not INV-031.
+
+## INV-032 receipt
+
+Full official PASS; score 278804.07211754663, Q=72, CCX=2165, R=233, T=1, 200540928 shots. Selected contraction_collected, cap=22, linear and quadratic output-basis tensor lookups, rank sums 164 and 75, same phase as INV-028. Worst ratio 0.853334227696719 at x=16639; epsilon 1.247128136511712e-13. [Run 48829550202](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48829550202), job 150139903481, tested commit 5528a1b7aaab6f3560d5b516290e600541267906, KMB SHA-256 46593089161dbcbab79b466cfd083d1e93aa73e7c6bf000c5cb734168f2c5c0f. No new record.

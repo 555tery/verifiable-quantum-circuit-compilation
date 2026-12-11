@@ -66,9 +66,11 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-031 | [Global ANF slices and streamed monomial controls](wiki/results/INV-031.md) | Exact global slice factorization; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-032 | [Output-space basis optimization of mixed tensor](wiki/results/INV-032.md) | Exact mixed tensor factorization; official evaluation pending |
+| INV-032 | [Output-space basis optimization of mixed tensor](wiki/results/INV-032.md) | Exact mixed tensor factorization; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-033 | [Exact minimum rank basis and batched forms](wiki/results/INV-033.md) | Exact restricted optimum; official evaluation pending |
+
+| INV-034 | [Shared rank-one extraction beyond the matrix space](wiki/results/INV-034.md) | Exact decrement theorem; constructive CP upper bound; official evaluation pending |
 
 ## Reference and validation
 
