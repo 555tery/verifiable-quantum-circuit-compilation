@@ -228,3 +228,7 @@ Both variants full official PASS, 200540928 shots each, tested commit d880d643ab
 
 - evaluate (v155, duplicate): job 150301725009; score 62993.53407715204, Q39, mean CCX 1376.3750892885068, max 1490, R33, T1, eps 2.0078976789777427e-13, worst 0.9996661710609854 at x89, KMB 5bd58581fc19fe1b1bd8a97e03d1060a74d991a173798893d51c8f918b8d67a6; packing {"zero_allocations":1252,"alias_merges":428,"alias_copies":428,"zero_releases":1252,"final_swaps":14}; ops 25478.
 - evaluate (v155, zero): job 150301725383; score 62993.547002089734, Q39, mean CCX 1376.3754206971655, max 1490, R33, T1, eps 2.0078976789777427e-13, worst 0.9996661710609854 at x89, KMB 9a0eae8baa892c21c9e5fb3386f3babfe4bfb69bb77902177de7954067061f60; packing {"zero_allocations":1252,"zero_releases":1252,"final_swaps":3}; ops 24611.
+
+## INV-065 structured scope receipts — no gate improvement
+
+Both variants full official PASS, 200540928 shots each, same original KMB SHA-256 b4ba2126a1ac435af2ab4e8e8394eb79bdf9dfae1ccb2aad06e5fad177e47608. [Run 48875678968](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48875678968), tested commit cfd4460b93f7a897431aa0618a8bdcb02dc2c3d3. Q39, R33, T1, max CCX1490, eps2.0078976789777427e-13, worst ratio .9996661710609854 x89. Scoped-wide job150303609006 score62993.512501037665 mean CCX1376.3745360548048; scoped job150303609588 score62993.54190706495 mean CCX1376.3752900555044. Both recovered 611 branch values, joined327 scopes, no rewrites. No improvement, differences sampling only.
