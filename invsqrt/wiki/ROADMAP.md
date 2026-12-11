@@ -53,3 +53,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-046: deferred shared lookup correction
 
 [Deferred joint erasure](results/INV-046.md) replaces repeated coefficient restoration by a single shared ANF/prefix correction after arithmetic. Test rank-factorized forward loading and hybrid arithmetic with full-domain outcome-phase certification. This targets repeated lookup work, not the unresolved full in-place encoder.
+
+## INV-047: independent weighted phase blocks
+
+[Disjoint weight blocks](results/INV-047.md) combine split-slope arithmetic with deferred joint lookup cleanup and exact phase factorization; screen width and rotation tradeoffs using actual gates. Compare an unsplit control as well as smaller blocks, and keep the incumbent unless a new full PASS improves score.

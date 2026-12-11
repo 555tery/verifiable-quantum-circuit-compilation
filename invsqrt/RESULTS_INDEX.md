@@ -96,6 +96,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-046 | [Deferred joint lookup erasure](wiki/results/INV-046.md) | Structural shared-correction theorem; exact prefix resource counts; official evaluation pending |
 
+| INV-047 | [Independent weight-block phase accumulation](wiki/results/INV-047.md) | Exact block decomposition; exhaustive small tests; combined deferred split-slope circuit; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
