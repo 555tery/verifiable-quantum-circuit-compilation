@@ -173,3 +173,7 @@ Full official PASS; score 317996.21912049723, Q=73, CCX=3723, R=90, T=1, 2005409
 ## INV-051 receipt
 
 Full official PASS; score 318209.3412890594, Q=66, CCX=4174, R=90, T=1, 200540928 shots. Worst error ratio 0.8766992387531214 at x=1097727; epsilon 2.448533509591617e-13. [Run 48855233507](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48855233507), job 150231102510, tested commit 2e92e0697a48546225cc583f26bae2c4424a7b60, canonical KMB SHA-256 24134a396d885188e5e68da81153720abbbae83e614e7c21fd225d18223a16a3. Selected k6,p5,d1=2,d2=3,t15, negative-two, direct, two-digit chunks, block width9, load split3, 1598 local CCX erasures. Seven fewer qubits than INV-050 but 451 more CCX; slightly worse official score. No incumbent improvement.
+
+## INV-052 receipt
+
+Full official PASS; score 358830.3661143683, Q=81, CCX=3892, R=76, T=1, 200540928 shots. Worst error ratio 0.8197263474354016 at x=1060831; epsilon 4.312464583279233e-13. [Run 48856099431](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48856099431), job 150234165417, tested commit 1492f9f2205b9f961604355dc39a5a6e836e5f8e, canonical KMB SHA-256 53be601508dea83ccd7ef801903c375f83ae10e1498ec2e36756107c1ad66a01. Selected k6,p5,d1=2,d2=3,t15, binary high slope, buffer, load split3, 1468 additional CCX erasures. No incumbent improvement.
