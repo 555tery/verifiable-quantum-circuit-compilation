@@ -38,7 +38,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-017 | [Boolean basis change and complementary prefixes](wiki/results/INV-017.md) | Exact algebraic rewrite and workspace reuse; [Full official PASS](wiki/BENCHMARKS.md) |
 
-| INV-018 | [Weighted Boolean monomial filtration and square compression](wiki/results/INV-018.md) | Exact minimax error within restricted family; arithmetic KMX; official evaluation pending |
+| INV-018 | [Weighted Boolean monomial filtration and square compression](wiki/results/INV-018.md) | Exact minimax error within restricted family; arithmetic KMX; [Full official PASS](wiki/BENCHMARKS.md) |
 
 | INV-019 | [Exact phase compression by Boolean carry identities](wiki/results/INV-019.md) | Exact algebraic identity and restricted synthesis; official evaluation pending |
 

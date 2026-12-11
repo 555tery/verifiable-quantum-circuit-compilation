@@ -8,6 +8,15 @@
 
 Use original verifier JSON for measured scores and distinguish single-shot, full 64-shot and actual leaderboard submission. Do not treat publicly reported scores as verified leaderboard ranks. Historical counts and proxy costs on result pages are not measured full scores.
 
+## Current primary comparators — 2026-12-11
+
+| Comparator | Standalone invsqrt cost | Evidence |
+|---|---:|---|
+| Our best full official PASS (INV-018) | 652017.4663401165 | [Run 48811404773](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48811404773) |
+| Best identified public external measurement (ozertuu lineage, Q=36) | 60127.786384860774 | [December 10 external receipt](https://github.com/Acceleratorer/quantum-circuit-compilation-clean/blob/main/evals/2026-12-10-exp163-hybrid-chemistry.json); not independently reproduced by us or established as the absolute global record |
+
+INV-018 improves our previous confirmed best INV-017 by 39.4032%. It remains 10.8439 times the identified external cost; a further 90.7782% reduction would tie that reference. INV-019 and INV-020 are not included until their full official PASS receipts are available. See [comparison policy](CONTRIBUTING.md).
+
 ## Full official receipts (2026-12-11)
 
 | Candidate | Score | Q | Mean CCX | General rotations | Shots | Run |
@@ -48,3 +57,7 @@ Full official PASS; score 1214919.0047366032, Q=89, mean Toffoli-like 4293, gene
 ## INV-017 receipt
 
 Full official PASS; score 1075993.3527318884, Q=83, mean Toffoli-like 3606, general rotations 1249, base T=1, 200540928 shots. Removed 687 Toffoli and six qubits versus INV-016; unchanged rotation epsilon 5.490335065304092e-14 and worst ratio 0.625. [Run 48810671251](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48810671251), job 150072877443, tested commit 1ed576a133a6014a438df7451152270a3313c404; canonical KMB SHA-256 ebaaa2963ce25ce3da474d623fa29c10e0b42fbf1919b161c3577ca97e4de446.
+
+## INV-018 receipt
+
+Full official PASS; score 652017.4663401165, Q=69, mean Toffoli-like 2658, general rotations 904, base T=1, 200540928 shots, worst error/tolerance 0.7533003413700022 at x=1060863; rotation epsilon 4.961356599358235e-14. [Run 48811404773](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48811404773), job 150075434331, tested commit c19520be64bca2b9120083507c8491a2aa55f71b; canonical KMB SHA-256 4d6b29266a3c3672ac9ebce9ed09e66a794a6cc0cf3b7e39ac9c7185ed7844be.
