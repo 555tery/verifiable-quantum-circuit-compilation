@@ -33,3 +33,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-041 parallel experiment
 
 [Two-window Newton arithmetic](results/INV-041.md) certifies 16-bit residual and 16-bit second product accumulator on the full normalized grid; actual circuit resource selection and official verification run independently of INV-040. Continue reducing the seed stage and converting logical recoding width into physical Q.
+
+## INV-042: direct Horner alternative
+
+[Correlated nested windows](results/INV-042.md) avoid seed and Newton residual stages measured as expensive in INV-040. Fit intercepts jointly against both actual truncations, compare fused and split accumulator circuits, certify and run original full verifier while pursuing compact lifting. Retain all comparisons and do not promote a proxy as score.
