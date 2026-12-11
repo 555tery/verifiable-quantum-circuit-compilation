@@ -76,6 +76,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-036 | [Cyclic phase extraction from compact normalized coordinates](wiki/results/INV-036.md) | Structural encoding and phase-extraction theorem; proved component resource upper bounds |
 
+| INV-037 | [Reversible affine prefix codes and exact dyadic partition barrier](wiki/results/INV-037.md) | Structural encoding and optimal restricted partition theorems; exact full normalized-domain certificate |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)

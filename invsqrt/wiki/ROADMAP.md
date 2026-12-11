@@ -13,3 +13,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## Structural milestone INV-036
 
 [Compact cyclic phase extraction](results/INV-036.md) separates the encoder from the phase layer: 33 qubits, at most 246 CCX, 32 general rotations and one T for the phase layer alone, with a normalized code spending at most half the tolerance. Prioritize a constructive encoder/decoder fitting the remaining modeled budget (~1357 CCX total at Q=33). Do not require nearest rounding if another admissible monotone code is simpler. Prefer structural lemmas and resource bounds to further small local optimizations; implement full candidates once the architecture has a defensible resource path.
+
+## Structural milestone INV-037
+
+[Affine prefix codes](results/INV-037.md): a reversible 25+p-bit mantissa code with positive (including even) affine multipliers, exact slope feasibility, and optimal dyadic partition counts for fixed p and nearest-prefix membership. At target phase-stage Q=40 (p=7), 7,167 leaves are necessary in that restricted class. Explicit per-leaf lookup is therefore not a viable architecture. Focus on the table-free tangent identity (cubic slope from output prefix and dyadic intercept), cheap coherent prefix/threshold extraction, and alternative recodings. The exact certificate is analytical/classical only, not an official circuit result.
