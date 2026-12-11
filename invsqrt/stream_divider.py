@@ -130,6 +130,7 @@ def build_recycled(k,table,root_clean,div_clean,group,phase_mode):
     Q,R=root(c,ar,pad+list(range(W)),top,root_clean);compress_root(c,Q,R)
     rootops=since(c,s);H=R[4:];ar.free(R[:4]);stage('root',s)
     # Calculate J out-of-place once, then release all interpolation work.
+    T=ar.take(JW+GUARD)
     s=mark(c);ss0=mark(c)
     Freg=ar.take(8);f=Freg[:6];nz,neg=Freg[6:]
     tab4={}
@@ -154,7 +155,7 @@ def build_recycled(k,table,root_clean,div_clean,group,phase_mode):
     load(c,ar,Q[k:],table,(A,S))
     hw.mul_window(c,ar,S,Q[:k],A,0,negative=True)
     coeffops=since(c,s0);s0=mark(c)
-    T=ar.take(JW+GUARD);const(c,T,2)
+    const(c,T,2)
     hw.mul_window(c,ar,A[FP:],f+H,T,BPREC-GUARD,negative=True,signed_b=True)
     prodops=since(c,s0);J=T[GUARD:]
     undo(c,coeffops);ar.free(A,S)
