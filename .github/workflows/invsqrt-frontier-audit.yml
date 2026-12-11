@@ -1,0 +1,23 @@
+name: Invsqrt public frontier static source audit
+on:
+  push:
+    branches: [task-1-invsqrt]
+    paths: ['.github/workflows/invsqrt-frontier-audit.yml', 'invsqrt/frontier_audit.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned public archive and inspect text without executing it
+        run: python invsqrt/frontier_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-source-audit
+          path: frontier-audit.json

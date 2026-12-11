@@ -97,3 +97,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-057: joint lattice refit
 
 [Joint slope/curvature lattice](results/INV-057.md) removes common low digits of both coefficient words, jointly refits folded slope and intercept, and reuses the full folded-square circuit. Seven exact full-domain fits, one negative configuration. Compare official cost with INV-056 and incumbent, including narrower coefficient loads and changed phase slack.
+
+## Frontier architecture reset (2026-12-12)
+
+[Public frontier audit](FRONTIER_AUDIT.md): stop local polynomial tuning pending INV-056/057 receipts. Prioritize root coordinates, digit-recurrence division, and compact information-preserving register reuse as documented in Syed v12; distinguish this from uninspected v155 and ozertuu. Static archive audit only, no execution of upstream source.
