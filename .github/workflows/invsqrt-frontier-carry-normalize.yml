@@ -1,0 +1,22 @@
+name: Invsqrt INV-076 carry normalization and active call-site audit
+on:
+  push:
+    branches: [task-1-invsqrt]
+    paths: ['invsqrt/frontier_carry_normalize.py','.github/workflows/invsqrt-frontier-carry-normalize.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python invsqrt/frontier_fetch.py v155
+      - run: python invsqrt/frontier_carry_normalize.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-carry-normalize
+          path: carry-normalize.json
