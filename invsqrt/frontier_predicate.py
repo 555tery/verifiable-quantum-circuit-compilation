@@ -17,7 +17,7 @@ def fmt(a):
         v=format(Decimal(a.numerator)/Decimal(a.denominator),'f')
         assert Fraction(v)==a
         return v if '.' in v else v+'.0'
-def rewrite(lines,q,inputs,predicate_ccx=False,term_cap=24,degree_cap=3):
+def rewrite(lines,q,inputs,predicate_ccx=False,term_cap=24,degree_cap=3,observer=None,inspect_only=False):
     gaussian=False;trace=None;scoped=False
     # All 2^22 assignments, rather than a verifier sample.
     n=1<<len(inputs);mask=(1<<n)-1;x=np.arange(n,dtype=np.uint32)
@@ -187,6 +187,7 @@ def rewrite(lines,q,inputs,predicate_ccx=False,term_cap=24,degree_cap=3):
         return form
     cached=[None]*q;hashes=[None]*q
     def snapshot():
+        if observer is not None:observer(len(out),w,len(stack))
         if trace is None:return
         zero=sum(1<<k for k,u in enumerate(w) if u==0)
         groups={}
@@ -244,7 +245,7 @@ def rewrite(lines,q,inputs,predicate_ccx=False,term_cap=24,degree_cap=3):
             elif op=='CCX':
                 a,b,t=qs;v=AND(w[a],w[b])
                 p=outcome(cond)
-                if predicate_ccx and (cond or stack or not isinstance(v,int)):
+                if not inspect_only and predicate_ccx and (cond or stack or not isinstance(v,int)):
                     counts['predicate_ccx_examined']+=1
                     form=solve(v,p,False,[t])
                     if form is not None:
@@ -269,7 +270,7 @@ def rewrite(lines,q,inputs,predicate_ccx=False,term_cap=24,degree_cap=3):
                     else:fresh(name)
             emit(raw);continue
         if op in ('Z_POW','NEG','Z','S','S_DAG','T','T_DAG','CZ','CCZ'):
-            if op=='CCZ' and len(qs)==3:
+            if not inspect_only and op=='CCZ' and len(qs)==3:
                 counts['ccz_examined']+=1
                 a,b,t=qs;v=AND(AND(w[a],w[b]),w[t])
                 form=solve(v,outcome(cond),True)

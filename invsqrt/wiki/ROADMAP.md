@@ -149,3 +149,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-069: predicate-restricted algebraic proofs
 
 [Predicate phase](results/INV-069.md) searches conditional affine CCX and quadratic CCZ representations, with exact full symbolic validation of projected proposals. Only 13 CCZ in v155; not expected to close the external gap by phase corrections alone.
+
+## INV-070: exact affine idle-interval lending
+
+[Idle lending](results/INV-070.md) targets peak cuts and proves independent endpoint relations rather than only equal functions. Both source-rebuilt baseline and fused variant, with physical packing and full verifier.

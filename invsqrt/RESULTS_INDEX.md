@@ -138,9 +138,11 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-067 | [Exact affine pair collapse](wiki/results/INV-067.md) | Local ANF proof on arbitrary states; Full PASS; unchanged circuit |
 
-| INV-068 | [Clean carry gadget fusion](wiki/results/INV-068.md) | Source-motivated local phase proof; fusion and packing; official evaluation pending |
+| INV-068 | [Clean carry gadget fusion](wiki/results/INV-068.md) | Source-motivated local phase proof; fusion and packing; Full PASS; fewer operations, no charged-cost improvement |
 
 | INV-069 | [Predicate-restricted affine and quadratic phase](wiki/results/INV-069.md) | Exact proof after projected search; official evaluation pending |
+
+| INV-070 | [Affine idle-interval lending](wiki/results/INV-070.md) | Exact endpoint relations and peak-pressure schedule; official evaluation pending |
 
 ## Reference and validation
 
