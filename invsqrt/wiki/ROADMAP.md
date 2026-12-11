@@ -109,3 +109,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-059: remove duplicate numerator and stream zero-feed quotient
 
 [Zero-feed history](results/INV-059.md) gives exact recovery of prior signs from current residue and odd divisor, allowing coherent cleanup after each phase group. Keep correction target as feed directly instead of compute-copy-uncompute. Compare actual official score against corrected INV-058 and incumbent.
+
+## INV-060: narrow numerator coefficient
+
+[Interval numerator refit](results/INV-060.md) uses exact quotient constraints to fit per-address rounding bias and narrow coefficients. Signed direct accumulation avoids full row buffers; test full official score with corrected lifetimes. Avoid extrapolating local arithmetic width into overall score.
