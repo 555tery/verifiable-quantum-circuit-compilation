@@ -85,3 +85,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-054: remove variable Horner slope
 
 [Separate linear and square phases](results/INV-054.md) replaces nested slope computation by symmetric square of the residual and independent signed linear product. Eight exact full-domain fits passed locally; full circuit is screened and verified independently. No claim that logical width translates directly to physical Q.
+
+## INV-055: midpoint-folded triangular square
+
+[Folded square](results/INV-055.md) applies INV-021 folding to independent fine-grid square phases, cutting square and quadratic product widths without extra non-Clifford gates for folding. Full-grid refit and official circuit comparison remain separate.

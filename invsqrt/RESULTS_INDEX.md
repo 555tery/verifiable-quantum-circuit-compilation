@@ -112,6 +112,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-054 | [Separate linear and symmetric truncated-square phases](wiki/results/INV-054.md) | Structural removal of Horner slope; exact full-domain fits; official evaluation pending |
 
+| INV-055 | [Midpoint-folded triangular square](wiki/results/INV-055.md) | Reuse INV-021 folding in independent square architecture; eight exact full-domain fits; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
