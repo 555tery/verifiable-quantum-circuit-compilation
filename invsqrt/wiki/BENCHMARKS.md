@@ -205,3 +205,7 @@ Full official PASS; score 693874.62529822, Q=113, CCX=5912, R=33, T=1, 200540928
 ## INV-059 receipt (corrected run)
 
 Full official PASS; score 535141.3077913135, Q=102, CCX=5018, R=33, T=1, 200540928 shots. Worst error ratio 0.7834293726636113 at x=1398302; epsilon 9.501662829551101e-13. [Run 48866794453](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48866794453), job 150272192582, tested commit fc8b29ca30520db7bb23ccd265f349beecf873df, canonical KMB SHA-256 0fec588e0988d29b4c680aad47e965c4d66501ac757912ce5045137864578a4f. Selected k5, root_clean0, division_clean0, group0 (no streaming), cyclic phase, 1606 erasures. 22.88% lower score than INV-058, no incumbent improvement; numerator peak still Q102.
+
+## INV-060 receipt
+
+Full official PASS; score 503101.907306666, Q=92, CCX=5236, R=33, T=1, 200540928 shots. Worst error ratio 0.8698962893907762 at x=928571; epsilon 5.201783152506368e-13. [Run 48867524527](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48867524527), job 150274781533, tested commit 284654f9989a8f60b06ce2912fb16391e043cc99, canonical KMB SHA-256 02e3cad8e2e0a8cbefaa796aae73561338bc5122ae8d567f16b59b1829bd15d2. Selected B15 FP4 k5, direct, group0, root/div clean0, 1270 erasures. 5.99% lower than INV-059; 10 fewer qubits, 218 more CCX, still worse than incumbent. Numerator peak Q92.
