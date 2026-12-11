@@ -32,6 +32,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-014 | [Normalized quadratic arithmetic phase architecture](wiki/results/INV-014.md) | Analytical certificate; arithmetic KMX generator; official evaluation pending |
 
+| INV-015 | [Full operational algebra and certified measurement erasure](wiki/results/INV-015.md) | Exact operational model and universally corrected synthesis; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
