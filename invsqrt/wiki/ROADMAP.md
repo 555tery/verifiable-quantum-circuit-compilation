@@ -133,3 +133,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## INV-065: branch-local proof instead of global predicate multiplication
 
 [Structured scope analysis](results/INV-065.md) evaluates each hypothetical taken branch locally then joins by exact mux at POP. Test whether this exposes dependencies lost by INV-063's globally bounded symbolic tracking.
+
+## INV-066: exact full-domain angle refit and snapping
+
+[Phase feature refit](results/INV-066.md) extracts all 33 rotation activations in one dyadic phase word, then uses exact integer feasibility and bounded LP to improve slack or remove arbitrary rotations. Independent official protocol on both lanes.

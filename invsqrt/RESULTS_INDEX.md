@@ -134,6 +134,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-065 | [Structured branch-local scope analysis](wiki/results/INV-065.md) | Exact mux join with two complexity caps; official evaluation pending |
 
+| INV-066 | [Exact phase feature refit](wiki/results/INV-066.md) | Full-domain phase extraction, integer margin and rotation snap experiments; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
