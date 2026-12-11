@@ -30,6 +30,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-013 | [Hybrid XOR/AND parity synthesis](wiki/results/INV-013.md) | Exact phase identities and KMX compiler; official evaluation pending |
 
+| INV-014 | [Normalized quadratic arithmetic phase architecture](wiki/results/INV-014.md) | Analytical certificate; arithmetic KMX generator; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
