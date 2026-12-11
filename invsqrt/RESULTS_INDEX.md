@@ -82,7 +82,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-039 | [Modular Newton anchor and two-precision recoding](wiki/results/INV-039.md) | Structural reconstruction and modular Horner lemmas; exact full-domain experiments; no complete circuit |
 
-| INV-040 | [Complete reversible modular Newton reference](wiki/results/INV-040.md) | End-to-end circuit; signed modular residual theorem; official evaluation pending |
+| INV-040 | [Complete reversible modular Newton reference](wiki/results/INV-040.md) | End-to-end circuit; signed modular residual theorem; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-041 | [Double dyadic Newton product window](wiki/results/INV-041.md) | Structural window theorem; exact full-domain tests; official evaluation pending |
 

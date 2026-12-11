@@ -125,3 +125,7 @@ Full official PASS; score 279020.07211754663, Q=72, CCX=2168, R=233, T=1, 200540
 ## INV-034 receipt
 
 Full official PASS; score 280294.3250279184, Q=73, CCX=2170, R=228, T=1, 200540928 shots. Selected contraction_collected, fully resident balanced split, minimum output basis sum 70, shared rank-one count 67, 61 high forms, 23 auxiliary slots. Worst ratio 0.853334227696719 at x=16639; epsilon 1.274477437751004e-13. [Run 48832467747](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48832467747), job 150150251526, tested commit f6585d5b52eee46bb1ccff0ee2f23eb7d58e351e, canonical KMB SHA-256 412f2234a4bcee2c09d3ead8a21921bef12aa57ade948dcb0fde2ec8b19000e2. No new record.
+
+## INV-040 receipt
+
+Full official PASS; score 4272340.252471607, Q=185, CCX=22876, R=32, T=1, 200540928 shots. Worst error ratio 0.5330700930891458 at x=257919, epsilon 1.720151579854378e-12. [Run 48843648357](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48843648357), job 150190029526, tested commit 5e2c9a4935c76e4ea43ec598939f3516300c1b36, canonical KMB SHA-256 0d42c4cd8c7f1a10599ce136968457de4b7d716f42e4e1df04bdef82fccbc000. Forward stage CCX: normalize 135, seed 3720, residual 4798, correction 2606, output integer 50; phase roundtrip 258. No new record.
