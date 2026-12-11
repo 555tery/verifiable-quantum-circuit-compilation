@@ -78,6 +78,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-037 | [Reversible affine prefix codes and exact dyadic partition barrier](wiki/results/INV-037.md) | Structural encoding and optimal restricted partition theorems; exact full normalized-domain certificate |
 
+| INV-038 | [Newton residual recoding with a short overlapping word](wiki/results/INV-038.md) | Structural reduction; rational bounds and exact full-domain experiments; no complete circuit |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)

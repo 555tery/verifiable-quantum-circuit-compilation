@@ -17,3 +17,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## Structural milestone INV-037
 
 [Affine prefix codes](results/INV-037.md): a reversible 25+p-bit mantissa code with positive (including even) affine multipliers, exact slope feasibility, and optimal dyadic partition counts for fixed p and nearest-prefix membership. At target phase-stage Q=40 (p=7), 7,167 leaves are necessary in that restricted class. Explicit per-leaf lookup is therefore not a viable architecture. Focus on the table-free tangent identity (cubic slope from output prefix and dyadic intercept), cheap coherent prefix/threshold extraction, and alternative recodings. The exact certificate is analytical/classical only, not an official circuit result.
+
+## Structural milestone INV-038
+
+[Newton residual recoding](results/INV-038.md) combines 66–94 certified input intervals with one Newton step affine on each fixed seed fiber. Full normalized-domain experiments verify the monotone 26-bit overlap code, with 34-qubit, 268-CCX, 43-rotation sufficient phase-layer bound. Preserve the structural-first policy but accompany analytic models with exact full-domain computations whenever feasible. Next: synthesize the short Newton residual from the seed and fiber offset without full-width products; compare several representations before full-circuit work.
