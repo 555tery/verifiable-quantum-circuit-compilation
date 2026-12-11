@@ -209,3 +209,7 @@ Full official PASS; score 535141.3077913135, Q=102, CCX=5018, R=33, T=1, 2005409
 ## INV-060 receipt
 
 Full official PASS; score 503101.907306666, Q=92, CCX=5236, R=33, T=1, 200540928 shots. Worst error ratio 0.8698962893907762 at x=928571; epsilon 5.201783152506368e-13. [Run 48867524527](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48867524527), job 150274781533, tested commit 284654f9989a8f60b06ce2912fb16391e043cc99, canonical KMB SHA-256 02e3cad8e2e0a8cbefaa796aae73561338bc5122ae8d567f16b59b1829bd15d2. Selected B15 FP4 k5, direct, group0, root/div clean0, 1270 erasures. 5.99% lower than INV-059; 10 fewer qubits, 218 more CCX, still worse than incumbent. Numerator peak Q92.
+
+## INV-061 receipt
+
+Full official PASS; score 443332.9173820284, Q=82, CCX=5174, R=33, T=1, 200540928 shots. Worst error ratio 0.8698962893907762 at x=928571; epsilon 5.201783152506368e-13. [Run 48868620760](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48868620760), job 150278693496, tested commit 1ec712ff2fd3aabc45128b52c59c522e3822ae95, canonical KMB SHA-256 3709a6392839ad769d370619b8be493ea79e3c14c4456350e3de868c71081c45. No incumbent improvement; pause this architecture in favor of attributed frontier reproduction.

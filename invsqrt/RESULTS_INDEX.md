@@ -124,7 +124,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-060 | [Interval numerator refit and narrow coefficient](wiki/results/INV-060.md) | Exact bias intersection; full-domain fit; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-061 | [Exact split signed residual](wiki/results/INV-061.md) | Exact residual decomposition; full-domain checks; official evaluation pending |
+| INV-061 | [Exact split signed residual](wiki/results/INV-061.md) | Exact residual decomposition; full-domain checks; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 ## Reference and validation
 
