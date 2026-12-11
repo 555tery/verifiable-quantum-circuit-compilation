@@ -170,6 +170,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-083 | [Rational phase-rank bounds](wiki/results/INV-083.md) | Exact unwrapped displacement certificates and expanded snap search; evaluation pending |
 
+| INV-084 | [Distant Toffoli pairs with affine residual](wiki/results/INV-084.md) | Exact reachable bitplane identities; parallel full verification pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
