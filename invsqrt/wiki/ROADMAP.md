@@ -101,3 +101,7 @@ The INV-030–034 lookup tensor work is retained but deprioritized. Current own 
 ## Frontier architecture reset (2026-12-12)
 
 [Public frontier audit](FRONTIER_AUDIT.md): stop local polynomial tuning pending INV-056/057 receipts. Prioritize root coordinates, digit-recurrence division, and compact information-preserving register reuse as documented in Syed v12; distinguish this from uninspected v155 and ozertuu. Static archive audit only, no execution of upstream source.
+
+## INV-058: root-coordinate baseline
+
+[In-place root and reciprocal division](results/INV-058.md) replaces the polynomial architecture by a standard nonrestoring digit recurrence with compact reversible coordinates. Four remainder bits cleared by Clifford; independently checked gate macros and full-domain numerical approximation. First end-to-end baseline retains numerator work and quotient bits; next target live-range overlap and direct divider row reuse, not local polynomial tuning.

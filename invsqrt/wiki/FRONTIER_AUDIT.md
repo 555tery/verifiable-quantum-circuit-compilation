@@ -15,3 +15,7 @@ For n in [2^20,2^22), q=floor(sqrt(16n)), d=2q+1, h=n-ceil(d^2/64). Exact invers
 
 ## Measured v12 budget (external profiling)
 Normalization forward/inverse 51/43.25 mean CCX; root forward/inverse 96/96; divider 270/321; phase endpoint 113 with 33 arbitrary rotations; remainder is coefficient loading, numerator product, inverse and cleanup. Live width 46. Source: nasir26 anatomy above. This directly motivates studying reversible digit recurrence and the lifetime of input information rather than another polynomial approximation.
+
+## Static archive retrieval succeeded
+
+[Audit run 48862431105](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48862431105): pinned inner archive SHA-256 5d34399e677402091cd18505637c88711dcce9a64ad66e594f1dd1e8651ef405 matched, 320 files inspected. README explicitly documents Syed v12/v13 -> ThemBones -> Quantum 2026 v155 and identifies affine last DIV2 carry, phase dial rewrite and angle refit. The final package's dial recipe relocates a phase to an existing parity (one Toffoli and two T fewer in its documented rewrite). No upstream code executed or copied into our repository. Detailed inventory archived by CI. This confirms lineage of the 39q release, not the exact ozertuu architecture.
