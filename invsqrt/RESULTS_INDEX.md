@@ -108,7 +108,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-052 | [Local modified Booth outer window](wiki/results/INV-052.md) | Structural local digit and one-sided defect; exact full-domain refit; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-053 | [Biased independent Booth block phase](wiki/results/INV-053.md) | Exact signed-block decomposition and bias cancellation; exhaustive bounds; official evaluation pending |
+| INV-053 | [Biased independent Booth block phase](wiki/results/INV-053.md) | Exact signed-block decomposition and bias cancellation; exhaustive bounds; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-054 | [Separate linear and symmetric truncated-square phases](wiki/results/INV-054.md) | Structural removal of Horner slope; exact full-domain fits; official evaluation pending |
 
