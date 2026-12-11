@@ -86,7 +86,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-041 | [Double dyadic Newton product window](wiki/results/INV-041.md) | Structural window theorem; exact full-domain tests; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-042 | [Correlated Horner windows and split phase accumulator](wiki/results/INV-042.md) | Exact intercept feasibility and split phase theorem; full-domain experiment; official evaluation pending |
+| INV-042 | [Correlated Horner windows and split phase accumulator](wiki/results/INV-042.md) | Exact intercept feasibility and split phase theorem; full-domain experiment; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-043 | [Direct controlled-add product windows](wiki/results/INV-043.md) | Structural controlled-adder theorem; exhaustive macro experiments; official evaluation pending |
 

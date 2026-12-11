@@ -133,3 +133,7 @@ Full official PASS; score 4272340.252471607, Q=185, CCX=22876, R=32, T=1, 200540
 ## INV-041 receipt
 
 Full official PASS; score 1424529.944211655, Q=149, CCX=9340, R=32, T=1, 200540928 shots. Worst error ratio 0.7470375970208466 at x=1007487; epsilon 1.1029288471437154e-12. [Run 48844280247](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48844280247), job 150192296649, tested commit 0f85a055b25bb7df1e50da7037216f222f2978f9, canonical KMB SHA-256 11cac54cc678e5c900606291b8823c331bf1bd5762bf754e0d41b4c00f0055a5. Selected h=22,g=14, residual width16, second accumulator16, signed correction width11, removed 5780 CCX via exact HMR erasure. No incumbent improvement.
+
+## INV-042 receipt
+
+Full official PASS; score 487439.33170280367, Q=99, CCX=4620, R=43, T=1, 200540928 shots. Worst error ratio 0.8875911666344048 at x=1053030; epsilon 4.770254935303178e-13. [Run 48845542485](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48845542485), job 150196787737, tested commit 7fd81c4ab2c16f9c2b5a105a3cffe0dd8f3ee83d, canonical KMB SHA-256 c0e818309c93c715cc288442737e7a68b2e83252a4bf4e5455dbd0fa25c26a66. Selected split k=6,p=6,d1=2,d2=3, 3598 CCX eliminated by replay. No incumbent improvement.
