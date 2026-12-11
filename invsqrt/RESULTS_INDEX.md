@@ -90,7 +90,7 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-043 | [Direct controlled-add product windows](wiki/results/INV-043.md) | Structural controlled-adder theorem; exhaustive macro experiments; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
-| INV-044 | [Hybrid clean/borrowed carry network](wiki/results/INV-044.md) | Structural arithmetic tradeoff; exhaustive macro experiments; official evaluation pending |
+| INV-044 | [Hybrid clean/borrowed carry network](wiki/results/INV-044.md) | Structural arithmetic tradeoff; exhaustive macro experiments; [Full PASS, no record improvement](wiki/BENCHMARKS.md) |
 
 | INV-045 | [Split variable slope and fine-grid phase](wiki/results/INV-045.md) | Structural split theorem; exact full-domain experiments; official evaluation pending |
 
