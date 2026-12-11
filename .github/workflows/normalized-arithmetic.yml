@@ -1,7 +1,7 @@
 name: Normalized arithmetic research
 on:
   push:
-    branches: [main]
+    branches: [main, task-1-invsqrt]
     paths:
       - '.github/workflows/normalized-arithmetic.yml'
       - 'invsqrt/normalized_horner.py'
