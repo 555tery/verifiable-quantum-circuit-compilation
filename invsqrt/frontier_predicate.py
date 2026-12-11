@@ -121,20 +121,26 @@ def rewrite(lines,q,inputs,predicate_ccx=False,term_cap=24,degree_cap=3):
     rng=random.Random(69069)
     nb=(n+7)//8
     indices=sorted(rng.sample(range(nb),min(nb,128)))
-    width=len(indices)*8
+    block_width=len(indices)*8
+    repeats=64 if n<=64 else 1
+    width=block_width*repeats
     pmask=(1<<width)-1
     prng=random.Random(69070)
     samples={}
     def project_int(v):
         bb=v.to_bytes(nb,'little')
-        return int.from_bytes(bytes(bb[j] for j in indices),'little')
+        v=int.from_bytes(bytes(bb[j] for j in indices),'little')
+        return sum(v<<(j*block_width) for j in range(repeats))
     def project(v):
         if isinstance(v,int):return project_int(v)
         z=0
         for mon,coeff in v.items():
             p=project_int(coeff)
             for k in mon:
-                if k not in samples:samples[k]=prng.getrandbits(width)
+                if k not in samples:
+                    if repeats==64 and 1<=k<=6:
+                        samples[k]=sum(((1<<block_width)-1)<<(j*block_width) for j in range(64) if j>>(k-1)&1)
+                    else:samples[k]=prng.getrandbits(width)
                 p&=samples[k]
             z^=p
         return z

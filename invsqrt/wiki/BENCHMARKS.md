@@ -240,3 +240,7 @@ Both lanes full official PASS, 200540928 shots each, tested commit a48273e5b21ab
 ## INV-067 affine collapse receipt — unchanged circuit
 
 Full official PASS 62993.53045001714, Q39, mean CCX1376.3749962850477, max1490, R33, T1, 200540928 shots, eps2.0078976789777427e-13, worst ratio .9996661710609854 x89. [Run 48877897895](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48877897895), job150311379026, tested d21af557a78a344f4b60185575aa82ff91dd9d87, canonical KMB b4ba2126a1ac435af2ab4e8e8394eb79bdf9dfae1ccb2aad06e5fad177e47608 unchanged. 444 pairs examined, zero collapsed, no improvement.
+
+## INV-068 direct fusion receipt — fewer total operations, same charged resources
+
+Full official PASS 62993.50787916816, Q39, mean CCX1376.3744175453303, max1490, R33, T1, 200540928 shots, eps2.0078976789777427e-13, worst ratio .9996661710609854 x89, reaction depth1276. [Run 48878886834](https://github.com/555tery/verifiable-quantum-circuit-compilation/actions/runs/48878886834), job150314847110, tested 3207ae15ac9faeed45aaafb945eb09501336123c, KMB SHA-256 cc0d7c6f29e5611396f332c4d7ae2a4cd03f33de82b9d51842b10070a2f13e4e. Actual 44 fused carries out of 1032 clean starts; 352 operations replaced by132, total24608->24388 (-220). No charged cost or physical width improvement; score difference is sampling (no claim of record). Packed lane still full64 running at check.
