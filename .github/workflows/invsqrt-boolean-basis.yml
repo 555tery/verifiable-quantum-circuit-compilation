@@ -1,0 +1,73 @@
+name: Invsqrt Boolean basis QROM official evaluation
+on:
+  push:
+    branches: [main, task-1-invsqrt]
+    paths:
+      - 'invsqrt/boolean_basis.py'
+      - '.github/workflows/invsqrt-boolean-basis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        candidate: [boolean-basis]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official Kickmix
+        run: python -m pip install kickmix==1.0.0 numpy==2.5.5
+      - name: Generate candidate
+        run: |
+          mkdir -p results
+          python invsqrt/boolean_basis.py --out results/invsqrt.kmx --receipt results/basis-receipt.json | tee results/generator.log
+        shell: bash
+      - name: Native simulation and resource counts
+        run: python invsqrt/kickmix_smoke.py results/invsqrt.kmx --out results/native.json
+      - name: Fetch unchanged official verifier
+        uses: actions/checkout@v4
+        with:
+          repository: qarena-ai/invsqrt
+          ref: 6ac78ec5ace6dfd5831ccac2547041408f5d8278
+          path: official
+          persist-credentials: false
+      - name: Check verifier provenance
+        shell: bash
+        run: |
+          cd official
+          echo 'ddef520dec6b68d1cf0a6f328ddd36d79eb84570b9192cf3f7acaf073f06733a  verifiers/invsqrt/verify_submission_invsqrt.py' | sha256sum --check
+          echo 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  verifiers/LICENSE.txt' | sha256sum --check
+          sha256sum verifiers/invsqrt/verify_submission_invsqrt.py > ../results/verifier.sha256
+          cp verifiers/LICENSE.txt ../results/verifier-LICENSE.txt
+          cp NOTICE ../results/verifier-NOTICE
+      - name: Full-domain single-shot diagnostic
+        shell: bash
+        run: |
+          salt=$(python -c 'import secrets; print(secrets.token_hex(16))')
+          echo "$salt" > results/salt-1.txt
+          python -u official/verifiers/invsqrt/verify_submission_invsqrt.py results/invsqrt.kmb --shots-per-x 1 --batch-size 292 --salt "$salt" --max-workers 4 | tee results/official-1.json
+          python -c "import json; d=json.load(open('results/official-1.json')); assert d['status']=='PASS' and d['verified_shots']==3133452"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: invsqrt-${{ matrix.candidate }}-single-shot
+          path: results/
+          retention-days: 7
+      - name: Full official protocol (64 shots per input)
+        shell: bash
+        run: |
+          salt=$(python -c 'import secrets; print(secrets.token_hex(16))')
+          echo "$salt" > results/salt-64.txt
+          python -u official/verifiers/invsqrt/verify_submission_invsqrt.py results/invsqrt.kmb --salt "$salt" --max-workers 4 | tee results/official-64.json
+          python -c "import json; d=json.load(open('results/official-64.json')); assert d['status']=='PASS' and d['verified_shots']==200540928"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: invsqrt-${{ matrix.candidate }}
+          path: results/
+          retention-days: 7

@@ -36,6 +36,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-016 | [Split-address quadratic span and measurement QROM erasure](wiki/results/INV-016.md) | Exact algebraic rewrite; official evaluation pending |
 
+| INV-017 | [Boolean basis change and complementary prefixes](wiki/results/INV-017.md) | Exact algebraic rewrite and workspace reuse; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
