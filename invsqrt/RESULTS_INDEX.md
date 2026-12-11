@@ -162,6 +162,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-079 | [Intermediate source circuit screening](wiki/results/INV-079.md) | Real build intermediates; official cost/width lanes pending |
 
+| INV-080 | [Actual source carry normalization](wiki/results/INV-080.md) | Parallel instrumented source builds; official candidate evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
