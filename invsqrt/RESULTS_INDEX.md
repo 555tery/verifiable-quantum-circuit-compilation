@@ -50,6 +50,8 @@ Canonical navigation for benchmark I, branch task-1-invsqrt. Detailed results, e
 
 | INV-023 | [Orthogonal idempotents and live-register quotient](wiki/results/INV-023.md) | Exact algebraic identities and restricted synthesis; official evaluation pending |
 
+| INV-024 | [Dynamic affine-basis register synthesis](wiki/results/INV-024.md) | Exact algebraic rank transitions; official evaluation pending |
+
 ## Reference and validation
 
 - [Benchmark comparison](wiki/BENCHMARKS.md)
